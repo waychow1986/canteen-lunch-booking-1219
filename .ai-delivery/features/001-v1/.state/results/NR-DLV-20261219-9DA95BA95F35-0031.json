@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "stepId": "ai-review",
+  "result": "done",
+  "summary": "代码审查完成：发现 3 个阻断问题（并发输错密码可绕过锁定、AC15“撤掉的日子不计份数和次数”没有能证明的测试、部分接口不拒绝未识别的查询参数），另有 2 条观察项。",
+  "asks": [],
+  "outputs": [],
+  "review": {
+    "mode": "final",
+    "conclusion": "实现与编码计划基本一致：改动的文件、数据模型、接口字段、依赖与部署声明、测试时钟、端到端用例的三条约定（地址与口令从环境变量取、带运行号自造数据并在结束时停用和撤掉、命令写在 functionalTests）都符合；按决定 HT-0001 列出当月次数大于 0 的食堂管理员，已写进自定事项；18 张观感截图都已列出并存在；日志里不记口令和客户内容，凭据只从注入的环境变量读取。逐条核对验收标准与测试：AC1～AC14、AC16 都有在实现改坏时会失败的集成测试或端到端用例（例如导出的“3 次”例子在 counts-exports.int.test.ts 与 export.spec.ts 中逐格断言；截止前后改订在 orders.int.test.ts“9:30 截止”中断言被拒日期与保持的选择；停用后份数在 counts-exports.int.test.ts 中断言为 0；AC11 由 mobile.spec.ts 断言页面宽度不超过 375 像素）。没有发现为通过而放宽断言的改动。仍有 3 个阻断问题需要退回实现：并发输错密码可以绕过“连续输错 5 次锁定”；AC15 中“撤掉的这天不再计入份数和次数”没有能证明的测试；登录、当前用户和所有改数据的接口不拒绝未识别的查询参数，与计划和组织约定不符。",
+    "items": [],
+    "findings": [
+      {
+        "ownerStep": "implement",
+        "title": "同时发出多次错误密码可以绕过“连续输错 5 次锁定 15 分钟”",
+        "text": "登录接口先读出账号的已输错次数，再花几十毫秒校验密码，最后把“读到的次数 + 1”写回去。读和写之间没有加锁，也不是原子累加。触发条件：攻击者对同一工号同时发出几十个用不同密码的登录请求。后果：这些请求读到的都是同一个旧次数，写回的都是 1，账号一直不会被锁，等于可以不限次数地猜密码。这违反了规格 FR-013、SEC-006 和人的答案 R3。建议用一条 update 语句原子累加并返回新的次数（例如 set failed_attempts = failed_attempts + 1 ... returning），或者在事务里先 select ... for update 锁住账号行；同时补一个并发输错的集成测试，断言之后账号处于锁定状态。",
+        "blocking": true,
+        "severity": "high",
+        "category": "security",
+        "proof": "server/routes/auth.ts:40-62：第 40 行 select * from accounts 没有加锁；第 53 行 await verifyPassword（scrypt 校验，异步）；第 56-61 行按读到的 a.failed_attempts 算出 attempts，再用 update accounts set failed_attempts = $2 写回。N 个并发请求在第 40 行都读到 0，最后都写回 1，永远到不了 5 次。auth.int.test.ts“连续输错 5 次锁定 15 分钟”是顺序发请求，测不到这种情况。"
+      },
+      {
+        "ownerStep": "implement",
+        "title": "AC15“撤掉的这天不再计入份数和次数”没有能证明的测试",
+        "text": "AC15 要求 9:30 前撤掉某天菜单后，这天不再计入份数和次数。现有测试里，份数和导出只在两种情况下检查过撤掉的日子：一是这天本来就没有订单（counts-exports.int.test.ts“不开餐、撤掉的日子没有份数”），二是撤掉后又重新放出（menus.int.test.ts、menu.spec.ts 只看重新放出后菜单页“已订 A 0 · B 0”，靠的是代数不同）。月度导出的测试数据里没有撤掉的日子。触发条件：把 server/services/exports.ts 第 40 行的 m.status = 'published' 去掉，或者把份数统计改成不看菜单状态。后果：撤掉那天原来订着 A、B 的人照样计次、照样扣餐补，但现有单元测试、集成测试和端到端用例都不会失败。需要补一个测试：员工先订了某天的 A 或 B，9:30 前撤掉这天菜单且不重新放出，过截止后断言这天的份数合计为 0，并且这名员工当月导出次数不含这一天。",
+        "blocking": true,
+        "severity": "high",
+        "category": "test-evidence",
+        "proof": "实现本身正确：server/services/exports.ts:40 按 m.status = 'published' 过滤，server/routes/counts.ts:29 对非 published 返回 0。缺的是断言。改坏方式：删掉 exports.ts:40 的 m.status = 'published' 条件，counts-exports.int.test.ts、menus.int.test.ts、orders.int.test.ts、export.spec.ts、menu.spec.ts、order.spec.ts 的断言都不会失败。原因：导出用例的 2031-04 与 e2e 测试周里没有撤掉的日子；份数用例 2031-03-10 撤掉的那天没有订单。"
+      },
+      {
+        "ownerStep": "implement",
+        "title": "当前用户、登录、改密码和所有改数据的接口不拒绝未识别的查询参数",
+        "text": "编码计划 4.1 节写明“未识别的查询参数名：本服务所有接口一律拒绝（400 INVALID_PARAMETER，reason = UNKNOWN_PARAMETER）”，组织约定也要求同一服务的接口对未识别参数的处理保持一致、不静默忽略。现在只有带查询的 GET 接口调用了白名单校验。以下接口完全不看查询参数：GET /api/me、POST /api/auth/login、POST /api/auth/logout、PUT /api/me/password、POST /api/menus/week/preview、PUT /api/menus/week、POST /api/menus/{date}/withdraw、PUT /api/orders/week、POST /api/accounts、PATCH /api/accounts/{id}、停用、重新启用、重置密码、POST /api/imports。触发条件：调用方发 GET /api/me?foo=1，或者 PUT /api/orders/week?accountId=5。后果：返回 200 并照常处理，调用方以为参数生效了，实际被静默忽略，与同一服务其他接口返回 400 的行为不一致。建议在这些路由的开头也调用 parseQuery(req.url, {})（或统一放在一个钩子里），并在集成测试里各断言一次 400 和参数名。",
+        "blocking": true,
+        "severity": "high",
+        "category": "functional-defect",
+        "proof": "检索 server/routes/*.ts 中的 parseQuery( 调用，只出现在 orders.ts:15、20，counts.ts:15，imports.ts:21，exports.ts:14、23，accounts.ts:32、55、87，menus.ts:48；auth.ts:35-110、menus.ts:52-67、orders.ts:26-43、accounts.ts:59-107、imports.ts:28 都没有调用。permissions.int.test.ts 只对 GET /api/orders/week 断言了 accountId 的 UNKNOWN_PARAMETER。"
+      },
+      {
+        "ownerStep": "implement",
+        "title": "请求体过大时返回的 413 BODY_TOO_LARGE 不在计划的错误码表里",
+        "text": "统一错误处理在请求体超过 1 MB 时返回 413 BODY_TOO_LARGE（server/app.ts:96-98），但编码计划 4.1 节的公共错误码表里没有这一项，实现报告“偏离计划的说明”也没有写。行为本身合理，建议补进实现报告和计划，便于第 12 步写进系统现状。",
+        "blocking": false,
+        "severity": "observation"
+      },
+      {
+        "ownerStep": "implement",
+        "title": "名单导入没有限制解压后的大小",
+        "text": "名单上传的文件上限是 10 MB，但 .xlsx 是压缩包，exceljs 会把它整个解压进内存（server/lib/xlsx.ts:43）。一个精心构造的高压缩比文件解压后可能占用很大内存，导致服务进程内存不足。只有行政管理员能上传，风险较低，记为观察项。可以考虑在解压前检查压缩包内工作表的大小，或者改用流式读取并在超过 1000 行时提前停止。",
+        "blocking": false,
+        "severity": "observation"
+      }
+    ]
+  }
+}
