@@ -1,0 +1,117 @@
+[1440] 未登录打开 / -> 首个响应 200 最终 /login | 🍱 午餐预订 公司食堂 · 提前订餐 工号 / 登录名 密码 登录 忘记密码？请联系行政部重置。
+[1440] 未登录打开 /order -> 首个响应 200 最终 /login?next=%2Forder | 🍱 午餐预订 公司食堂 · 提前订餐 工号 / 登录名 密码 登录 忘记密码？请联系行政部重置。
+[1440] 未登录打开 /order?week=2026-12-21 -> 首个响应 200 最终 /login?next=%2Forder%3Fweek%3D2026-12-21 | 🍱 午餐预订 公司食堂 · 提前订餐 工号 / 登录名 密码 登录 忘记密码？请联系行政部重置。
+[1440] 未登录打开 /my-orders -> 首个响应 200 最终 /login?next=%2Fmy-orders | 🍱 午餐预订 公司食堂 · 提前订餐 工号 / 登录名 密码 登录 忘记密码？请联系行政部重置。
+[1440] 未登录打开 /password -> 首个响应 200 最终 /login?next=%2Fpassword | 🍱 午餐预订 公司食堂 · 提前订餐 工号 / 登录名 密码 登录 忘记密码？请联系行政部重置。
+[1440] 未登录打开 /canteen/menu -> 首个响应 200 最终 /login?next=%2Fcanteen%2Fmenu | 🍱 午餐预订 公司食堂 · 提前订餐 工号 / 登录名 密码 登录 忘记密码？请联系行政部重置。
+[1440] 未登录打开 /canteen/counts -> 首个响应 200 最终 /login?next=%2Fcanteen%2Fcounts | 🍱 午餐预订 公司食堂 · 提前订餐 工号 / 登录名 密码 登录 忘记密码？请联系行政部重置。
+[1440] 未登录打开 /export -> 首个响应 200 最终 /login?next=%2Fexport | 🍱 午餐预订 公司食堂 · 提前订餐 工号 / 登录名 密码 登录 忘记密码？请联系行政部重置。
+[1440] 未登录打开 /admin/accounts -> 首个响应 200 最终 /login?next=%2Fadmin%2Faccounts | 🍱 午餐预订 公司食堂 · 提前订餐 工号 / 登录名 密码 登录 忘记密码？请联系行政部重置。
+[1440] 未登录打开 /admin/import -> 首个响应 200 最终 /login?next=%2Fadmin%2Fimport | 🍱 午餐预订 公司食堂 · 提前订餐 工号 / 登录名 密码 登录 忘记密码？请联系行政部重置。
+[1440] 未登录打开 /index.html -> 首个响应 200 最终 /login?next=%2Findex.html | 🍱 午餐预订 公司食堂 · 提前订餐 工号 / 登录名 密码 登录 忘记密码？请联系行政部重置。
+[1440] 未登录打开 /no-such-page -> 首个响应 200 最终 /login?next=%2Fno-such-page | 🍱 午餐预订 公司食堂 · 提前订餐 工号 / 登录名 密码 登录 忘记密码？请联系行政部重置。
+[390] 未登录打开 / -> 首个响应 200 最终 /login | 🍱 午餐预订 公司食堂 · 提前订餐 工号 / 登录名 密码 登录 忘记密码？请联系行政部重置。
+[390] 未登录打开 /order -> 首个响应 200 最终 /login?next=%2Forder | 🍱 午餐预订 公司食堂 · 提前订餐 工号 / 登录名 密码 登录 忘记密码？请联系行政部重置。
+[390] 未登录打开 /order?week=2026-12-21 -> 首个响应 200 最终 /login?next=%2Forder%3Fweek%3D2026-12-21 | 🍱 午餐预订 公司食堂 · 提前订餐 工号 / 登录名 密码 登录 忘记密码？请联系行政部重置。
+[390] 未登录打开 /my-orders -> 首个响应 200 最终 /login?next=%2Fmy-orders | 🍱 午餐预订 公司食堂 · 提前订餐 工号 / 登录名 密码 登录 忘记密码？请联系行政部重置。
+[390] 未登录打开 /password -> 首个响应 200 最终 /login?next=%2Fpassword | 🍱 午餐预订 公司食堂 · 提前订餐 工号 / 登录名 密码 登录 忘记密码？请联系行政部重置。
+[390] 未登录打开 /canteen/menu -> 首个响应 200 最终 /login?next=%2Fcanteen%2Fmenu | 🍱 午餐预订 公司食堂 · 提前订餐 工号 / 登录名 密码 登录 忘记密码？请联系行政部重置。
+[390] 未登录打开 /canteen/counts -> 首个响应 200 最终 /login?next=%2Fcanteen%2Fcounts | 🍱 午餐预订 公司食堂 · 提前订餐 工号 / 登录名 密码 登录 忘记密码？请联系行政部重置。
+[390] 未登录打开 /export -> 首个响应 200 最终 /login?next=%2Fexport | 🍱 午餐预订 公司食堂 · 提前订餐 工号 / 登录名 密码 登录 忘记密码？请联系行政部重置。
+[390] 未登录打开 /admin/accounts -> 首个响应 200 最终 /login?next=%2Fadmin%2Faccounts | 🍱 午餐预订 公司食堂 · 提前订餐 工号 / 登录名 密码 登录 忘记密码？请联系行政部重置。
+[390] 未登录打开 /admin/import -> 首个响应 200 最终 /login?next=%2Fadmin%2Fimport | 🍱 午餐预订 公司食堂 · 提前订餐 工号 / 登录名 密码 登录 忘记密码？请联系行政部重置。
+[390] 未登录打开 /index.html -> 首个响应 200 最终 /login?next=%2Findex.html | 🍱 午餐预订 公司食堂 · 提前订餐 工号 / 登录名 密码 登录 忘记密码？请联系行政部重置。
+[390] 未登录打开 /no-such-page -> 首个响应 200 最终 /login?next=%2Fno-such-page | 🍱 午餐预订 公司食堂 · 提前订餐 工号 / 登录名 密码 登录 忘记密码？请联系行政部重置。
+[1440] A001 登录后 URL /order
+[1440] A001 已登录打开 / -> 首个响应 200 最终 /order | 🍱 午餐预订行政管理 订餐 我的订餐 账号管理 名单导入 月度导出 修改密码 A001 预置行政管理员 · 行政部退出 订餐 每天 9:30 截止 本周 12/14–12/18 下周 12/21–1
+[1440] QA-C01 登录后 URL /canteen/menu
+[1440] QA-C01 已登录打开 / -> 首个响应 200 最终 /canteen/menu | 🍱 午餐预订食堂管理 菜单管理 份数统计 月度导出 修改密码 QA-C01 核验食堂 · 食堂管理员退出 菜单管理 每天两种套餐 A、B。哪天不开餐（如节假日），两个菜名都留空即可，员工那天不能订。
+[1440] QA-E01 登录后 URL /order
+[1440] QA-E01 已登录打开 / -> 首个响应 200 最终 /order | 🍱 午餐预订 订餐 我的订餐 修改密码 QA-E01 核验员工 · 核验部退出 订餐 每天 9:30 截止 本周 12/14–12/18 下周 12/21–12/25 12/10–12/14 9/1
+[390] A001 登录后 URL /order
+[390] A001 /order: 页面scrollWidth=390 顶栏高=72
+   顶栏项 "账号管理" x=8 y=35 w=74 被截断=false
+   顶栏项 "名单导入" x=86 y=35 w=74 被截断=false
+   顶栏项 "月度导出" x=164 y=35 w=74 被截断=false
+   顶栏项 "A001 预置行政管理员 · 行政部" x=182 y=11 w=162 被截断=false
+   顶栏项 "退出" x=352 y=10 w=26 被截断=false
+   nav "账号管理 名单导入 月度导出" y=35 h=32 position=static scrollW=374 clientW=374 当前项=["订餐"]
+   nav "🍱 订餐 📋 我的订餐 🔑 密码" y=786 h=58 position=fixed scrollW=390 clientW=390 当前项=["🍱\n订餐"]
+[390] A001 /my-orders: 页面scrollWidth=390 顶栏高=72
+   顶栏项 "账号管理" x=8 y=35 w=74 被截断=false
+   顶栏项 "名单导入" x=86 y=35 w=74 被截断=false
+   顶栏项 "月度导出" x=164 y=35 w=74 被截断=false
+   顶栏项 "A001 预置行政管理员 · 行政部" x=182 y=11 w=162 被截断=false
+   顶栏项 "退出" x=352 y=10 w=26 被截断=false
+   nav "账号管理 名单导入 月度导出" y=35 h=32 position=static scrollW=374 clientW=374 当前项=["我的订餐"]
+   nav "🍱 订餐 📋 我的订餐 🔑 密码" y=786 h=58 position=fixed scrollW=390 clientW=390 当前项=["📋\n我的订餐"]
+[390] A001 /password: 页面scrollWidth=390 顶栏高=72
+   顶栏项 "账号管理" x=8 y=35 w=74 被截断=false
+   顶栏项 "名单导入" x=86 y=35 w=74 被截断=false
+   顶栏项 "月度导出" x=164 y=35 w=74 被截断=false
+   顶栏项 "A001 预置行政管理员 · 行政部" x=182 y=11 w=162 被截断=false
+   顶栏项 "退出" x=352 y=10 w=26 被截断=false
+   nav "账号管理 名单导入 月度导出" y=35 h=32 position=static scrollW=374 clientW=374 当前项=["修改密码"]
+   nav "🍱 订餐 📋 我的订餐 🔑 密码" y=786 h=58 position=fixed scrollW=390 clientW=390 当前项=["🔑\n密码"]
+[390] A001 /admin/accounts: 页面scrollWidth=390 顶栏高=72
+   顶栏项 "账号管理" x=8 y=35 w=74 被截断=false
+   顶栏项 "名单导入" x=86 y=35 w=74 被截断=false
+   顶栏项 "月度导出" x=164 y=35 w=74 被截断=false
+   顶栏项 "A001 预置行政管理员 · 行政部" x=182 y=11 w=162 被截断=false
+   顶栏项 "退出" x=352 y=10 w=26 被截断=false
+   nav "账号管理 名单导入 月度导出" y=35 h=32 position=static scrollW=374 clientW=374 当前项=["账号管理"]
+   nav "🍱 订餐 📋 我的订餐 🔑 密码" y=786 h=58 position=fixed scrollW=390 clientW=390 当前项=[]
+[390] A001 /admin/import: 页面scrollWidth=390 顶栏高=72
+   顶栏项 "账号管理" x=8 y=35 w=74 被截断=false
+   顶栏项 "名单导入" x=86 y=35 w=74 被截断=false
+   顶栏项 "月度导出" x=164 y=35 w=74 被截断=false
+   顶栏项 "A001 预置行政管理员 · 行政部" x=182 y=11 w=162 被截断=false
+   顶栏项 "退出" x=352 y=10 w=26 被截断=false
+   nav "账号管理 名单导入 月度导出" y=35 h=32 position=static scrollW=374 clientW=374 当前项=["名单导入"]
+   nav "🍱 订餐 📋 我的订餐 🔑 密码" y=786 h=58 position=fixed scrollW=390 clientW=390 当前项=[]
+[390] A001 /export: 页面scrollWidth=390 顶栏高=72
+   顶栏项 "账号管理" x=8 y=35 w=74 被截断=false
+   顶栏项 "名单导入" x=86 y=35 w=74 被截断=false
+   顶栏项 "月度导出" x=164 y=35 w=74 被截断=false
+   顶栏项 "A001 预置行政管理员 · 行政部" x=182 y=11 w=162 被截断=false
+   顶栏项 "退出" x=352 y=10 w=26 被截断=false
+   nav "账号管理 名单导入 月度导出" y=35 h=32 position=static scrollW=374 clientW=374 当前项=["月度导出"]
+   nav "🍱 订餐 📋 我的订餐 🔑 密码" y=786 h=58 position=fixed scrollW=390 clientW=390 当前项=[]
+[390] QA-E01 登录后 URL /order
+[390] QA-E01 /order: 页面scrollWidth=390 顶栏高=52
+   顶栏项 "🍱 午餐预订" x=12 y=14 w=83 被截断=false
+   顶栏项 "QA-E01 核验员工 · 核验部" x=203 y=17 w=141 被截断=false
+   顶栏项 "退出" x=352 y=15 w=26 被截断=false
+   nav "订餐我的订餐修改密码" y=0 h=0 position=static scrollW=0 clientW=0 当前项=["订餐"]
+   nav "🍱 订餐 📋 我的订餐 🔑 密码" y=786 h=58 position=fixed scrollW=390 clientW=390 当前项=["🍱\n订餐"]
+[390] QA-E01 /my-orders: 页面scrollWidth=390 顶栏高=52
+   顶栏项 "🍱 午餐预订" x=12 y=14 w=83 被截断=false
+   顶栏项 "QA-E01 核验员工 · 核验部" x=203 y=17 w=141 被截断=false
+   顶栏项 "退出" x=352 y=15 w=26 被截断=false
+   nav "订餐我的订餐修改密码" y=0 h=0 position=static scrollW=0 clientW=0 当前项=["我的订餐"]
+   nav "🍱 订餐 📋 我的订餐 🔑 密码" y=786 h=58 position=fixed scrollW=390 clientW=390 当前项=["📋\n我的订餐"]
+[390] QA-E01 /password: 页面scrollWidth=390 顶栏高=52
+   顶栏项 "🍱 午餐预订" x=12 y=14 w=83 被截断=false
+   顶栏项 "QA-E01 核验员工 · 核验部" x=203 y=17 w=141 被截断=false
+   顶栏项 "退出" x=352 y=15 w=26 被截断=false
+   nav "订餐我的订餐修改密码" y=0 h=0 position=static scrollW=0 clientW=0 当前项=["修改密码"]
+   nav "🍱 订餐 📋 我的订餐 🔑 密码" y=786 h=58 position=fixed scrollW=390 clientW=390 当前项=["🔑\n密码"]
+[390] QA-C01 登录后 URL /canteen/menu
+[390] QA-C01 /canteen/menu: 页面scrollWidth=390 顶栏高=72
+   顶栏项 "菜单管理" x=8 y=35 w=74 被截断=false
+   顶栏项 "份数统计" x=86 y=35 w=74 被截断=false
+   顶栏项 "月度导出" x=164 y=35 w=74 被截断=false
+   顶栏项 "修改密码" x=242 y=35 w=74 被截断=false
+   顶栏项 "QA-C01 核验食堂 · 食堂管理员" x=179 y=11 w=165 被截断=false
+   顶栏项 "退出" x=352 y=10 w=26 被截断=false
+   nav "菜单管理 份数统计 月度导出 修改密码" y=35 h=32 position=static scrollW=374 clientW=374 当前项=["菜单管理"]
+[390] QA-C01 /canteen/counts: 页面scrollWidth=390 顶栏高=72
+   顶栏项 "菜单管理" x=8 y=35 w=74 被截断=false
+   顶栏项 "份数统计" x=86 y=35 w=74 被截断=false
+   顶栏项 "月度导出" x=164 y=35 w=74 被截断=false
+   顶栏项 "修改密码" x=242 y=35 w=74 被截断=false
+   顶栏项 "QA-C01 核验食堂 · 食堂管理员" x=179 y=11 w=165 被截断=false
+   顶栏项 "退出" x=352 y=10 w=26 被截断=false
+   nav "菜单管理 份数统计 月度导出 修改密码" y=35 h=32 position=static scrollW=374 clientW=374 当前项=["份数统计"]
+[1440] A001 登录后 URL /order
+[1440] A001 /admin/accounts 顶栏: 🍱 午餐预订行政管理 订餐 我的订餐 账号管理 名单导入 月度导出 修改密码 A001 预置行政管理员 · 行政部退出

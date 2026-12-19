@@ -1,0 +1,19 @@
+# 平台读取的测试环境服务日志（已脱敏）检查，作 AC-116 参考
+status.json: {"status": "ok", "readAt": "2026-12-19T06:20:51.981904205Z", "lines": 4956, "gaps": []}
+核验期间（06:04 起）日志行数: 2979
+E2E 核验口令（机密值）: 出现 0 次
+测试时钟令牌（机密值）: 出现 0 次
+预置行政初始口令（机密值）: 出现 0 次
+本轮工号前缀 qa9-: 出现 0 次
+导入工号 qa90rv5z: 出现 0 次
+姓名 统计一: 出现 0 次
+姓名 核验甲: 出现 0 次
+姓名 导入1: 出现 0 次
+部门 QA9统计: 出现 0 次
+部门 QA9导入部: 出现 0 次
+菜名 黄焖鸡: 出现 0 次
+姓名 URL 编码形式: 出现 0 次
+查询串 ?q=: 出现 0 次
+查询串 month=: 出现 0 次
+日志 msg 分布: {'incoming request': 1311, 'request completed': 1311, 'route not found': 166, 'request rejected': 191}
+“password”字样只出现在请求路径中（/password、/api/me/password、/api/accounts/{id}/reset-password），没有出现口令值。

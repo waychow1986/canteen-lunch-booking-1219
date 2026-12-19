@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>登录 · 午餐预订</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="proto-bar"><b>原型状态</b>
+  <button data-state-btn="normal">正常</button>
+  <button data-state-btn="wrong">账号或密码错误</button>
+  <button data-state-btn="disabled">账号已停用</button>
+  <button data-state-btn="locked">连续输错被锁定</button>
+  <a href="index.html">← 原型目录</a>
+</div>
+<div class="page narrow" style="padding-top:48px">
+  <div style="text-align:center;margin-bottom:18px">
+    <div style="font-size:40px">🍱</div>
+    <h1>午餐预订</h1>
+    <p class="muted small">公司食堂 · 提前订餐</p>
+  </div>
+  <form class="card" style="padding:20px">
+    <div class="alert error hidden" data-show="wrong">账号或密码不正确，请重新输入。</div>
+    <div class="alert error hidden" data-show="disabled">该账号已停用，不能登录。如有疑问请联系行政部。</div>
+    <div class="alert error hidden" data-show="locked">连续输错 5 次，账号已锁定，请 15 分钟后再试，或联系行政部重置密码。</div>
+    <label class="field"><span>工号 / 登录名</span>
+      <input type="text" value="" placeholder="例如 10235" autocomplete="username"></label>
+    <label class="field"><span>密码</span>
+      <input type="password" placeholder="请输入密码" autocomplete="current-password"></label>
+    <a class="btn primary block" href="order.html">登录</a>
+    <p class="small muted" style="margin:12px 0 0;text-align:center">忘记密码？请联系行政部重置。</p>
+  </form>
+  <p class="small muted" style="text-align:center">演示：<a href="order.html">以员工登录</a> · <a href="canteen-menu.html">以食堂管理员登录</a> · <a href="admin-accounts.html">以行政管理员登录</a> · <a href="password.html?s=first">首次登录 / 重置后登录</a></p>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

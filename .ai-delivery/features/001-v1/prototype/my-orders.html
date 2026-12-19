@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我的订餐 · 午餐预订</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .olist { list-style: none; margin: 0; padding: 0; }
+  .olist li { display: flex; gap: 10px; padding: 11px 14px; border-bottom: 1px solid var(--line); align-items: flex-start; }
+  .olist li:last-child { border-bottom: none; }
+  .olist .d { width: 64px; flex: none; font-weight: 600; }
+  .olist .d small { display: block; font-weight: 400; color: var(--muted); }
+  .olist .c { flex: 1; min-width: 0; }
+  .olist .s { flex: none; }
+  .badge { display:inline-flex; width: 26px; height: 26px; border-radius: 6px; align-items:center; justify-content:center; font-weight:700; color:#fff; margin-right:6px; vertical-align: middle; }
+  .badge.a { background: #1f6feb; } .badge.b { background: #8250df; }
+  .week-title { display:flex; justify-content: space-between; align-items: center; padding: 10px 14px; background:#fafbfc; border-bottom:1px solid var(--line); }
+</style>
+</head>
+<body class="mobile-app">
+<div class="proto-bar"><b>原型状态</b>
+  <button data-state-btn="before">今天 9:12（未截止）</button>
+  <button data-state-btn="after">今天 9:31（已截止）</button>
+  <a href="index.html">← 原型目录</a>
+</div>
+<header class="topbar">
+  <div class="brand">🍱 午餐预订</div>
+  <nav class="topnav desk">
+    <a href="order.html">订餐</a>
+    <a href="my-orders.html" class="active">我的订餐</a>
+    <a href="admin-accounts.html" data-role-only="admin">账号管理</a>
+    <a href="admin-import.html" data-role-only="admin">名单导入</a>
+    <a href="export.html" data-role-only="admin">月度导出</a>
+    <a href="password.html">修改密码</a>
+  </nav>
+  <div class="user"><span class="uname" data-role-only="employee">10235 张晓雨 · 研发一部</span><span class="uname" data-role-only="admin">A001 何晓兰 · 行政部</span><a href="login.html">退出</a></div>
+</header>
+
+<div class="page narrow">
+  <h1 style="margin-bottom:12px">我的订餐</h1>
+
+  <div class="card flat">
+    <div class="week-title"><b>本周 12/21–12/25</b><a class="small" href="order.html?s=this-before" data-show="before">去改订 ›</a></div>
+    <ul class="olist">
+      <li><div class="d">12/21<small>周一</small></div><div class="c"><span class="badge a">A</span>红烧鸡腿饭</div><div class="s"><span class="tag locked">已截止</span></div></li>
+      <li><div class="d">12/22<small>周二</small></div><div class="c"><span class="badge b">B</span>鱼香肉丝饭 <span class="tag spicy">辣</span></div><div class="s"><span class="tag locked">已截止</span></div></li>
+      <li><div class="d">12/23<small>周三</small></div><div class="c muted">不吃</div><div class="s"><span class="tag locked">已截止</span></div></li>
+      <li style="background:#fffaf0"><div class="d">12/24<small>今天</small></div>
+        <div class="c"><span class="badge a">A</span>土豆烧排骨饭<br>
+          <span class="tag changed">菜单有调整</span> <span class="small muted">原为“糖醋排骨饭”</span></div>
+        <div class="s"><span class="tag" style="background:var(--warn-weak);color:var(--warn)" data-show="before">9:30 截止</span><span class="tag locked hidden" data-show="after">已截止</span></div></li>
+      <li><div class="d">12/25<small>周五</small></div><div class="c"><span class="tag closed">当天不开餐</span><br><span class="small muted">食堂撤掉了这天的菜单，原订的 B 已作废</span></div><div class="s"></div></li>
+    </ul>
+  </div>
+
+  <div class="card flat">
+    <div class="week-title"><b>下周 12/28–1/1</b><a class="small" href="order.html?s=saved">去改订 ›</a></div>
+    <ul class="olist">
+      <li><div class="d">12/28<small>周一</small></div><div class="c"><span class="badge b">B</span>剁椒鱼块饭 <span class="tag spicy">辣</span></div><div class="s"></div></li>
+      <li><div class="d">12/29<small>周二</small></div><div class="c"><span class="badge a">A</span>咖喱鸡排饭</div><div class="s"></div></li>
+      <li><div class="d">12/30<small>周三</small></div><div class="c muted">不吃</div><div class="s"></div></li>
+      <li><div class="d">12/31<small>周四</small></div><div class="c" style="color:var(--warn)">还没选 <span class="small muted">（不选按不吃处理）</span></div><div class="s"></div></li>
+      <li><div class="d">1/1<small>周五</small></div><div class="c"><span class="tag closed">不开餐</span></div><div class="s"></div></li>
+    </ul>
+  </div>
+  <p class="small muted">只显示本周和下周。</p>
+</div>
+
+<nav class="tabbar">
+  <a href="order.html"><span class="ico">🍱</span>订餐</a>
+  <a href="my-orders.html" class="active"><span class="ico">📋</span>我的订餐</a>
+  <a href="password.html"><span class="ico">🔑</span>密码</a>
+</nav>
+<script src="app.js"></script>
+</body>
+</html>

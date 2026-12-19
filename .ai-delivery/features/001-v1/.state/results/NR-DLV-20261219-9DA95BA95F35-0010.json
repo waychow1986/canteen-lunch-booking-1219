@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "stepId": "spec",
+  "result": "done",
+  "summary": "按已接受的意图第 4 版、需求原文、已批准原型（第 2 轮）以及人的答案 Q1–Q5、R1–R18 写出 spec.md。规格包括权限表、功能需求 FR-001～FR-084、业务规则、错误与恢复、安全与隐私行为，验收标准细化 11 条、新增 AC-101～AC-116，还有意图 AC1～AC16 的覆盖表、观感检查点 LF-001～LF-018、补充假设 A-01～A-19 和范围外边界。没有待定问题。",
+  "asks": [],
+  "outputs": [
+    ".ai-delivery/features/001-v1/spec.md"
+  ]
+}

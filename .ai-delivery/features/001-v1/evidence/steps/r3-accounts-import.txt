@@ -1,0 +1,34 @@
+# 第 3 轮 · 账号管理（AC-110、AC-111、AC-117）与名单导入（AC14）
+复现：A001 在账号管理搜索 A001 看自己行的“停用”；接口 POST /api/accounts/1/disable。新建员工 ed，点“编辑”改姓名、部门、角色为行政管理员并保存；接口 PATCH 带 loginId。新建行政 adm2、adm3，adm2 登录后编辑自己（改姓名部门）、编辑 adm3 改成员工；接口 PATCH 自己的 role。名单导入页选择 evidence/import-files/r3-ok10.xlsx（第 5 行与已停用 d1 同工号，第 8 行缺部门）上传，下载初始密码清单并逐个登录；再上传 r3-dup.xlsx（第 2、4 行工号只差大小写与空格，第 5 行缺工号，第 6 行缺姓名部门）。清单密码已替换为 ***。
+
+AC-110 自己的行: A001 预置行政管理员 （我） 行政部 行政管理员 在用 2026-12-19 编辑重置密码停用 | 停用按钮 disabled = true
+截图 r3-acct-01-self-row-1440.png
+AC-110 接口停用自己 -> 409 {"error":{"code":"CANNOT_DISABLE_SELF","message":"不能停用自己的账号。"}}
+AC-111 编辑框: 编辑账号 qa9r3-2z228-ed | 工号 / 登录名（不能改） | 姓名 | 部门（员工、行政管理员必填） | 角色 | 员工 | 食堂管理员 | 行政管理员 | 改部门后，份数统计按新部门算。 | 取消 | 保存 | 工号框 disabled/readonly = true null 可编辑= false
+截图 r3-acct-02-edit-dialog-1440.png
+AC-111 保存后行: qa9r3-2z228-ed 编辑后三轮 QA9R3编辑后部 行政管理员 在用 2026-12-19 编辑重置密码停用
+截图 r3-acct-03-after-edit-1440.png
+AC-111 接口查询 [["qa9r3-2z228-ed","编辑后三轮","QA9R3编辑后部","admin","active"]]
+AC-111 接口改工号 -> 400 {"error":{"code":"INVALID_BODY","message":"工号不能改","field":"loginId","reason":"NOT_ALLOWED_VALUE"}}
+AC-117 编辑自己: 编辑账号 qa9r3-2z228-adm2 | 工号 / 登录名（不能改） | 姓名 | 部门（员工、行政管理员必填） | 角色 | 员工 | 食堂管理员 | 行政管理员 | 不能修改自己的角色。 | 改部门后，份数统计按新部门算。 | 取消 | 保存 | 角色 disabled = true
+截图 r3-acct-04-edit-self-1440.png
+AC-117 保存后自己的行: qa9r3-2z228-adm2 行政二改名 （我） QA9R3行政改 行政管理员 在用 2026-12-19 编辑重置密码停用
+AC-117 接口把自己改成 employee -> 409 {"error":{"code":"CANNOT_CHANGE_OWN_ROLE","message":"不能修改自己的角色。"}}
+AC-117 接口把自己改成 canteen -> 409 {"error":{"code":"CANNOT_CHANGE_OWN_ROLE","message":"不能修改自己的角色。"}}
+AC-117 /api/me role admin
+AC-117 GET /api/accounts -> 200
+AC-117 名单导入页 URL https://cand-9da95ba95f35.eastus2.cloudapp.azure.com/admin/import 导入员工名单 | 上传 Excel 批量建员工账号。正确的行直接建好；工号重复或
+AC-117 编辑另一行政 角色 disabled = false
+截图 r3-acct-05-edit-other-admin-1440.png
+AC-117 adm3 保存后行: qa9r3-2z228-adm3 行政三 QA9R3行政 员工 在用 2026-12-19 编辑重置密码停用
+AC14 结果页: 导入员工名单 | 上传 Excel 批量建员工账号。正确的行直接建好；工号重复或缺字段的行不导入，列在结果里。 | 文件行数 | 10 | 已建账号 | 8 | 未导入 | 2 | 以下 2 行没有导入 （行号为 Excel 里的行号，含表头） | 行号	工号	姓名	部门	原因 | 5	qa9r3-2z228-d1	导入4	QA9R3导入2z228	工号重复：系统中已有账号 qa9r3-2z228-d1（三轮d1） | 8	qa9r3-2z228-i07	导入7	（空）	缺少部门 | 初始密码清单只能在这一页下载，离开后不能再下载；需要时可在账号管理里为个人重置密码。 | ⬇ | 下载初始密码清单（8 人） | 查看账号 | 再导入一个文件
+截图 r3-import-01-ok10-1440.png
+AC14 接口按前缀查到 8 个： qa9r3-2z228-i01/QA9R3导入2z228/employee,qa9r3-2z228-i02/QA9R3导入2z228/employee,qa9r3-2z228-i03/QA9R3导入2z228/employee,qa9r3-2z228-i05/QA9R3导入2z228/employee,qa9r3-2z228-i06/QA9R3导入2z228/employee,qa9r3-2z228-i08/QA9R3导入2z228/employee,qa9r3-2z228-i09/QA9R3导入2z228/employee,qa9r3-2z228-i10/QA9R3导入2z228/employee
+AC14 下载清单 初始密码_8人.xlsx
+AC14 清单表头 ["工号","姓名","初始密码"] 行数 8
+AC14 清单中能用工号登录且须改密的人数 8
+AC14 第一行界面登录 URL https://cand-9da95ba95f35.eastus2.cloudapp.azure.com/password
+截图 r3-import-02-login-imported-390.png
+AC14 dup 结果页: 导入员工名单 | 上传 Excel 批量建员工账号。正确的行直接建好；工号重复或缺字段的行不导入，列在结果里。 | 文件行数 | 5 | 已建账号 | 1 | 未导入 | 4 | 以下 4 行没有导入 （行号为 Excel 里的行号，含表头） | 行号	工号	姓名	部门	原因 | 2	qa9r3-2z228-x1	重复甲	QA9R3导入	文件内工号重复（第 2、4 行） | 4	QA9R3-2Z228-X1	重复丙	QA9R3导入	文件内工号重复（第 2、4 行） | 5	（空）	缺工号	QA9R3导入	缺少工号 | 6	qa9r3-2z228-x5	（空）	（空）	缺少姓名、部门 | 初始密码清单只能在这一页下载，离开后不能再下载；需要时可在账号管理里为个人重置密码。 | ⬇ | 下载初始密码清单（1 人） | 查看账号 | 再导入一个文件
+截图 r3-import-03-dup-1440.png
+AC14 dup 接口按前缀查到 1 qa9r3-2z228-x2

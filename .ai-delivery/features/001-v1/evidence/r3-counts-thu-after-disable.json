@@ -1,0 +1,111 @@
+{
+ "date": "2048-08-13",
+ "now": "2048-08-12T10:01:00+08:00",
+ "deadline": "2048-08-13T09:30:00+08:00",
+ "deadlinePassed": false,
+ "selectableDates": [
+  "2048-08-10",
+  "2048-08-11",
+  "2048-08-12",
+  "2048-08-13",
+  "2048-08-14",
+  "2048-08-17",
+  "2048-08-18",
+  "2048-08-19",
+  "2048-08-20",
+  "2048-08-21"
+ ],
+ "menu": "open",
+ "withdrawnAt": null,
+ "a": {
+  "name": "三轮A四 鱼香肉丝饭",
+  "spicy": false,
+  "count": 1
+ },
+ "b": {
+  "name": "三轮B四 白切鸡饭",
+  "spicy": false,
+  "count": 1
+ },
+ "total": 2,
+ "departments": [
+  {
+   "department": "核验部",
+   "A": 0,
+   "B": 0,
+   "total": 0
+  },
+  {
+   "department": "手机测试部门名称也比较长",
+   "A": 0,
+   "B": 0,
+   "total": 0
+  },
+  {
+   "department": "行政部",
+   "A": 0,
+   "B": 0,
+   "total": 0
+  },
+  {
+   "department": "QA9编辑后部",
+   "A": 0,
+   "B": 0,
+   "total": 0
+  },
+  {
+   "department": "QA9部",
+   "A": 0,
+   "B": 0,
+   "total": 0
+  },
+  {
+   "department": "QA9导入部0rv5z",
+   "A": 0,
+   "B": 0,
+   "total": 0
+  },
+  {
+   "department": "QA9订餐部",
+   "A": 0,
+   "B": 0,
+   "total": 0
+  },
+  {
+   "department": "QA9统计X-0rv5z",
+   "A": 0,
+   "B": 0,
+   "total": 0
+  },
+  {
+   "department": "QA9统计Y-0rv5z",
+   "A": 0,
+   "B": 0,
+   "total": 0
+  },
+  {
+   "department": "QA9行政",
+   "A": 0,
+   "B": 0,
+   "total": 0
+  },
+  {
+   "department": "QA9行政改",
+   "A": 0,
+   "B": 0,
+   "total": 0
+  },
+  {
+   "department": "QA9R3部",
+   "A": 0,
+   "B": 0,
+   "total": 0
+  },
+  {
+   "department": "QA9R3订2z228",
+   "A": 1,
+   "B": 1,
+   "total": 2
+  }
+ ]
+}

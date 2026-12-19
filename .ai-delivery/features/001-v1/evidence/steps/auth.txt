@@ -1,0 +1,55 @@
+# 运行号 qa9-0j1q7 2026-12-19T06:05:01.183Z
+建账号 qa9-0j1q7-e1 员工 初始密码长度 10 对话框文字: ✅ 已建好账号 qa9-0j1q7-e1 核验甲
+
+登录名：qa9-0j1q7-e1　初始密码：
+
+***
+
+密码只显示这一次，请转告本人。对方首次登录后须自己设置新密码。
+
+复制
+完成
+建账号 qa9-0j1q7-c1 食堂管理员 初始密码长度 10 对话框文字: ✅ 已建好账号 qa9-0j1q7-c1 核验食堂乙
+
+登录名：qa9-0j1q7-c1　初始密码：
+
+***
+
+密码只显示这一次，请转告本人。对方首次登录后须自己设置新密码。
+
+复制
+完成
+列表中出现初始密码? false
+临时密码登录后 URL https://cand-9da95ba95f35.eastus2.cloudapp.azure.com/password
+标题 请先设置新密码 有当前密码框? 0
+设置前打开 /order -> URL https://cand-9da95ba95f35.eastus2.cloudapp.azure.com/password 标题 请先设置新密码
+设置前打开 /my-orders -> URL https://cand-9da95ba95f35.eastus2.cloudapp.azure.com/password 标题 请先设置新密码
+设置前打开 /export -> URL https://cand-9da95ba95f35.eastus2.cloudapp.azure.com/password 标题 请先设置新密码
+设置前打开 /admin/accounts -> URL https://cand-9da95ba95f35.eastus2.cloudapp.azure.com/password 标题 请先设置新密码
+设置前 GET /api/orders/weeks -> 403 {"error":{"code":"PASSWORD_CHANGE_REQUIRED","message":"请先设置新密码"}}
+GET /api/me mustChangePassword= true
+AC-103 abc12 -> URL https://cand-9da95ba95f35.eastus2.cloudapp.azure.com/password 页面文字: 请先设置新密码 | 你正在使用行政部给的临时密码登录。设置新密码后才能继续使用。 | 新密码 | 至少 8 位，且同时包含字母和数字。 | 再次输入新密码 | 密码至少 8 位，同时包含字母和数字。 | 保存新密码
+AC-103 abcdefgh -> URL https://cand-9da95ba95f35.eastus2.cloudapp.azure.com/password 页面文字: 请先设置新密码 | 你正在使用行政部给的临时密码登录。设置新密码后才能继续使用。 | 新密码 | 至少 8 位，且同时包含字母和数字。 | 再次输入新密码 | 密码至少 8 位，同时包含字母和数字。 | 保存新密码
+AC-103 12345678 -> URL https://cand-9da95ba95f35.eastus2.cloudapp.azure.com/password 页面文字: 请先设置新密码 | 你正在使用行政部给的临时密码登录。设置新密码后才能继续使用。 | 新密码 | 至少 8 位，且同时包含字母和数字。 | 再次输入新密码 | 密码至少 8 位，同时包含字母和数字。 | 保存新密码
+AC-103 不一致 -> URL https://cand-9da95ba95f35.eastus2.cloudapp.azure.com/password 页面文字: 请先设置新密码 | 你正在使用行政部给的临时密码登录。设置新密码后才能继续使用。 | 新密码 | 再次输入新密码 | 两次输入的新密码不一致。 | 密码至少 8 位，同时包含字母和数字。 | 保存新密码
+四次之后 mustChangePassword= true
+AC-103 合规新密码 -> URL https://cand-9da95ba95f35.eastus2.cloudapp.azure.com/order 页面文字: 订餐 | 每天 9:30 截止 | 本周 12/14–12/18 | 下周 12/21–12/25 | 食堂放出更后面一周的菜单后，这里会多出那一周，同样可以订。 | 🗓️ | 本周菜单还没放出 | 食堂一般在周五下午放下周菜单，放出后就能在这里订。
+设置后 URL https://cand-9da95ba95f35.eastus2.cloudapp.azure.com/order
+食堂管理员改密后 URL https://cand-9da95ba95f35.eastus2.cloudapp.azure.com/canteen/menu
+密码错 URL https://cand-9da95ba95f35.eastus2.cloudapp.azure.com/login alert: 账号或密码不正确，请重新输入。 密码框值为空? true
+账号不存在 URL https://cand-9da95ba95f35.eastus2.cloudapp.azure.com/login alert: 账号或密码不正确，请重新输入。
+登录页 390 横向: {"scrollWidth":390,"clientWidth":390,"bodyScroll":390}
+API 错密码 401 不存在 {"error":{"code":"INVALID_CREDENTIALS","message":"账号或密码不正确，请重新输入。"}}
+修改密码页标题 修改密码
+当前密码错: 修改密码 | 当前密码 | 当前密码不对。 | 新密码 | 再次输入新密码 | 密码至少 8 位，同时包含字母和数字。 | 保存新密码
+改密成功: 修改密码 | 密码已修改。下次登录请使用新密码。 | 返回
+旧密码登录 401 新密码登录 200
+UI 旧密码 URL https://cand-9da95ba95f35.eastus2.cloudapp.azure.com/login
+UI 新密码 URL https://cand-9da95ba95f35.eastus2.cloudapp.azure.com/order
+重置确认框: 为 qa9-0j1q7-e1 核验甲 重置密码？ | 重置后旧密码立即失效，系统生成新的临时密码，只显示一次。对方用它登录后须先设置新密码。 | 取消 | 重置密码
+重置后对话框: 已为 qa9-0j1q7-e1 核验甲 重置密码 | 登录名：qa9-0j1q7-e1　新的临时密码： | *** | 密码只显示这一次，请转告本人。对方用它登录后须先设置新密码。 | 复制 | 完成
+重置后旧密码登录 401
+重置后临时密码登录 200 mustChangePassword true
+重置前已登录的会话 GET /api/me -> 401
+UI 临时密码登录 URL https://cand-9da95ba95f35.eastus2.cloudapp.azure.com/password
+重置后设新密码后 URL https://cand-9da95ba95f35.eastus2.cloudapp.azure.com/order

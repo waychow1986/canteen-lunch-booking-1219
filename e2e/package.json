@@ -1,0 +1,10 @@
+{
+  "name": "lunch-booking-e2e",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "playwright test" },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "exceljs": "4.4.0"
+  }
+}

@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>菜单管理 · 午餐预订</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .menu-day input[type=text] { padding: 6px 8px; font-size: 14px; }
+  .menu-day .dh { display:flex; justify-content: space-between; align-items: baseline; }
+  .menu-day .meta { font-size: 12px; color: var(--muted); }
+  .setname { font-weight: 700; font-size: 13px; margin-bottom: 4px; }
+  .ro { font-size: 14px; padding: 2px 0; }
+</style>
+</head>
+<body data-default-role="canteen">
+<div class="proto-bar"><b>原型状态</b>
+  <button data-state-btn="next">下周（已放，可改）</button>
+  <button data-state-btn="new">再下周（还没放）</button>
+  <button data-state-btn="invalid">填写不完整</button>
+  <button data-state-btn="this">本周（今天 9:31）</button>
+  <button data-state-btn="late">截止后修改被拒</button>
+  <a href="index.html">← 原型目录</a>
+</div>
+<header class="topbar">
+  <div class="brand">🍱 午餐预订 <small>食堂管理</small></div>
+  <nav class="topnav">
+    <a href="canteen-menu.html" class="active">菜单管理</a>
+    <a href="canteen-counts.html">份数统计</a>
+    <a href="export.html?role=canteen">月度导出</a>
+    <a href="password.html?role=canteen">修改密码</a>
+  </nav>
+  <div class="user"><span class="uname">C001 王建国 · 食堂管理员</span><a href="login.html">退出</a></div>
+</header>
+
+<div class="page">
+  <div class="page-head">
+    <div>
+      <h1>菜单管理</h1>
+      <p class="small muted">每天两种套餐 A、B。哪天不开餐（如节假日），两个菜名都留空即可，员工那天不能订。</p>
+    </div>
+    <div class="row">
+      <button class="btn" data-goto-state="this">‹ 上一周</button>
+      <b data-show="next late">12/28 – 1/1</b><b class="hidden" data-show="new invalid">1/4 – 1/8</b><b class="hidden" data-show="this">12/21 – 12/25（本周）</b>
+      <button class="btn" data-goto-state="new">下一周 ›</button>
+    </div>
+  </div>
+
+  <div class="alert error hidden" data-show="late"><b>12 月 24 日（周四）已过截止时间 9:30</b>，当天菜单不能再修改或撤销，修改没有保存。</div>
+  <div class="alert info hidden" data-show="next">这一周的菜单已放出，员工可以订。改了菜名或辣标记后，订了该套餐的员工会在订单上看到“菜单有调整”。</div>
+  <div class="alert warn hidden" data-show="new">这一周的菜单还没放出，员工暂时看不到。填好后点“保存并放出”，员工立即可以订。</div>
+  <div class="alert error hidden" data-show="invalid">1 月 6 日（周三）只填了 A，没有填 B。要开餐须同时填 A、B 的菜名；不开餐请两个都留空。</div>
+
+  <!-- ========== 下周：已放 ========== -->
+  <div class="menu-grid hidden" data-show="next late">
+    <div class="menu-day">
+      <div class="dh"><b>12/28 周一</b><span class="tag ok">已放</span></div>
+      <div class="meta">已订 A 41 · B 33</div>
+      <div class="set"><div class="setname">A</div><input type="text" value="黄焖鸡米饭"><label><input type="checkbox"> 辣</label></div>
+      <div class="set"><div class="setname">B</div><input type="text" value="剁椒鱼块饭"><label><input type="checkbox" checked> 辣</label></div>
+      <button class="btn link danger small" data-open="dlg-withdraw">撤掉这天菜单</button>
+    </div>
+    <div class="menu-day">
+      <div class="dh"><b>12/29 周二</b><span class="tag ok">已放</span></div>
+      <div class="meta">已订 A 38 · B 29</div>
+      <div class="set"><div class="setname">A</div><input type="text" value="咖喱鸡排饭"><label><input type="checkbox"> 辣</label></div>
+      <div class="set"><div class="setname">B</div><input type="text" value="回锅肉饭"><label><input type="checkbox" checked> 辣</label></div>
+      <button class="btn link danger small" data-open="dlg-withdraw">撤掉这天菜单</button>
+    </div>
+    <div class="menu-day">
+      <div class="dh"><b>12/30 周三</b><span class="tag ok">已放</span></div>
+      <div class="meta">已订 A 35 · B 30</div>
+      <div class="set"><div class="setname">A</div><input type="text" value="香菇滑鸡饭"><label><input type="checkbox"> 辣</label></div>
+      <div class="set"><div class="setname">B</div><input type="text" value="酸菜鱼饭"><label><input type="checkbox" checked> 辣</label></div>
+      <button class="btn link danger small" data-open="dlg-withdraw">撤掉这天菜单</button>
+    </div>
+    <div class="menu-day">
+      <div class="dh"><b>12/31 周四</b><span class="tag ok">已放</span></div>
+      <div class="meta">已订 A 22 · B 19</div>
+      <div class="set"><div class="setname">A</div><input type="text" value="卤肉饭"><label><input type="checkbox"> 辣</label></div>
+      <div class="set"><div class="setname">B</div><input type="text" value="小炒黄牛肉饭"><label><input type="checkbox" checked> 辣</label></div>
+      <button class="btn link danger small" data-open="dlg-withdraw">撤掉这天菜单</button>
+    </div>
+    <div class="menu-day closed">
+      <div class="dh"><b>1/1 周五</b><span class="tag closed">不开餐</span></div>
+      <div class="meta">没有放菜单，员工不能订</div>
+      <div class="set"><div class="setname">A</div><input type="text" placeholder="不开餐留空"><label><input type="checkbox"> 辣</label></div>
+      <div class="set"><div class="setname">B</div><input type="text" placeholder="不开餐留空"><label><input type="checkbox"> 辣</label></div>
+    </div>
+  </div>
+  <div class="row end hidden" data-show="next late" style="margin-top:12px">
+    <button class="btn">放弃修改</button>
+    <button class="btn primary" data-open="dlg-change">保存修改</button>
+  </div>
+
+  <!-- ========== 再下周：还没放 / 填写不完整 ========== -->
+  <div class="menu-grid hidden" data-show="new invalid">
+    <div class="menu-day">
+      <div class="dh"><b>1/4 周一</b><span class="tag off">未放</span></div>
+      <div class="set"><div class="setname">A</div><input type="text" value="" data-hide="invalid" placeholder="套餐 A 菜名"><input type="text" class="hidden" data-show="invalid" value="梅菜扣肉饭"><label><input type="checkbox"> 辣</label></div>
+      <div class="set"><div class="setname">B</div><input type="text" value="" data-hide="invalid" placeholder="套餐 B 菜名"><input type="text" class="hidden" data-show="invalid" value="干锅花菜饭"><label><input type="checkbox" data-checked-in="invalid"> 辣</label></div>
+    </div>
+    <div class="menu-day">
+      <div class="dh"><b>1/5 周二</b><span class="tag off">未放</span></div>
+      <div class="set"><div class="setname">A</div><input type="text" data-hide="invalid" placeholder="套餐 A 菜名"><input type="text" class="hidden" data-show="invalid" value="糖醋里脊饭"><label><input type="checkbox"> 辣</label></div>
+      <div class="set"><div class="setname">B</div><input type="text" data-hide="invalid" placeholder="套餐 B 菜名"><input type="text" class="hidden" data-show="invalid" value="辣子鸡饭"><label><input type="checkbox" data-checked-in="invalid"> 辣</label></div>
+    </div>
+    <div class="menu-day">
+      <div class="dh"><b>1/6 周三</b><span class="tag off">未放</span></div>
+      <div class="set"><div class="setname">A</div><input type="text" data-hide="invalid" placeholder="套餐 A 菜名"><input type="text" class="hidden" data-show="invalid" value="西红柿炒蛋饭"><label><input type="checkbox"> 辣</label></div>
+      <div class="set"><div class="setname">B</div><input type="text" data-hide="invalid" placeholder="套餐 B 菜名"><input type="text" class="hidden error" data-show="invalid" placeholder="请填写 B 的菜名"><div class="field-error hidden" data-show="invalid">缺少 B 的菜名</div><label><input type="checkbox"> 辣</label></div>
+    </div>
+    <div class="menu-day">
+      <div class="dh"><b>1/7 周四</b><span class="tag off">未放</span></div>
+      <div class="set"><div class="setname">A</div><input type="text" placeholder="套餐 A 菜名"><label><input type="checkbox"> 辣</label></div>
+      <div class="set"><div class="setname">B</div><input type="text" placeholder="套餐 B 菜名"><label><input type="checkbox"> 辣</label></div>
+    </div>
+    <div class="menu-day">
+      <div class="dh"><b>1/8 周五</b><span class="tag off">未放</span></div>
+      <div class="set"><div class="setname">A</div><input type="text" placeholder="套餐 A 菜名"><label><input type="checkbox"> 辣</label></div>
+      <div class="set"><div class="setname">B</div><input type="text" placeholder="套餐 B 菜名"><label><input type="checkbox"> 辣</label></div>
+    </div>
+  </div>
+  <div class="row end hidden" data-show="new invalid" style="margin-top:12px">
+    <span class="small muted grow">留空的日子不开餐。</span>
+    <button class="btn primary" data-goto-state="invalid">保存并放出</button>
+  </div>
+
+  <!-- ========== 本周：今天 9:31 ========== -->
+  <div class="menu-grid hidden" data-show="this">
+    <div class="menu-day closed">
+      <div class="dh"><b>12/21 周一</b><span class="tag locked">🔒 已截止</span></div>
+      <div class="ro"><b>A</b> 红烧鸡腿饭</div><div class="ro"><b>B</b> 麻婆豆腐饭 <span class="tag spicy">辣</span></div>
+    </div>
+    <div class="menu-day closed">
+      <div class="dh"><b>12/22 周二</b><span class="tag locked">🔒 已截止</span></div>
+      <div class="ro"><b>A</b> 番茄牛腩饭</div><div class="ro"><b>B</b> 鱼香肉丝饭 <span class="tag spicy">辣</span></div>
+    </div>
+    <div class="menu-day closed">
+      <div class="dh"><b>12/23 周三</b><span class="tag locked">🔒 已截止</span></div>
+      <div class="ro"><b>A</b> 清蒸鲈鱼饭</div><div class="ro"><b>B</b> 宫保鸡丁饭 <span class="tag spicy">辣</span></div>
+    </div>
+    <div class="menu-day closed">
+      <div class="dh"><b>12/24 今天</b><span class="tag locked">🔒 已截止</span></div>
+      <div class="ro"><b>A</b> 土豆烧排骨饭 <span class="tag changed">已改</span></div><div class="ro"><b>B</b> 水煮肉片饭 <span class="tag spicy">辣</span></div>
+      <div class="meta">9:30 后当天菜单不能再改或撤销</div>
+    </div>
+    <div class="menu-day closed">
+      <div class="dh"><b>12/25 周五</b><span class="tag closed">已撤掉</span></div>
+      <div class="meta">12/23 16:40 撤掉，原有 64 份订单已作废，员工看到“当天不开餐”。</div>
+      <div class="set"><div class="setname">A</div><input type="text" placeholder="可重新放菜单"></div>
+      <div class="set"><div class="setname">B</div><input type="text" placeholder="可重新放菜单"></div>
+    </div>
+  </div>
+  <p class="small muted hidden" data-show="this" style="margin-top:8px">撤掉的日子在当天 9:30 以前可以重新放菜单；原来作废的订单不恢复，员工需要重新订。</p>
+</div>
+
+<!-- 撤掉整天菜单确认 -->
+<div class="mask hidden" id="dlg-withdraw">
+  <div class="dialog">
+    <h2>撤掉 12 月 28 日（周一）的菜单？</h2>
+    <p>这天已有 <b>74 人</b>订餐（A 41、B 33）。撤掉后：</p>
+    <ul class="small" style="padding-left:18px;margin:0">
+      <li>这些订单全部作废，不计份数和次数；</li>
+      <li>订了的员工在自己的订单上看到“当天不开餐”；</li>
+      <li>员工不能再订这天。</li>
+    </ul>
+    <div class="row end"><button class="btn" data-close>取消</button><button class="btn danger solid" data-close data-toast="已撤掉 12/28 的菜单">确认撤掉</button></div>
+  </div>
+</div>
+<!-- 改菜确认 -->
+<div class="mask hidden" id="dlg-change">
+  <div class="dialog">
+    <h2>保存菜单修改</h2>
+    <p>12 月 29 日（周二）套餐 B：“回锅肉饭” → “<b>小炒肉饭</b>”</p>
+    <p class="small muted">已订这一套餐的 29 人会在自己的订单上看到“菜单有调整”和新的菜名。</p>
+    <div class="row end"><button class="btn" data-close>返回</button><button class="btn primary" data-close data-toast="菜单已保存">保存</button></div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

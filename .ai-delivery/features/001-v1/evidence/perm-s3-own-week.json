@@ -1,0 +1,103 @@
+{
+  "weekStart": "2077-09-13",
+  "weekEnd": "2077-09-17",
+  "now": "2077-09-10T16:00:00+08:00",
+  "menuReleased": true,
+  "days": [
+    {
+      "date": "2077-09-13",
+      "weekday": 1,
+      "isToday": false,
+      "deadline": "2077-09-13T09:30:00+08:00",
+      "deadlinePassed": false,
+      "menu": "open",
+      "a": {
+        "name": "A菜1号",
+        "spicy": false
+      },
+      "b": {
+        "name": "B菜1号",
+        "spicy": true
+      },
+      "myChoice": null,
+      "adjusted": null,
+      "voidedChoice": null
+    },
+    {
+      "date": "2077-09-14",
+      "weekday": 2,
+      "isToday": false,
+      "deadline": "2077-09-14T09:30:00+08:00",
+      "deadlinePassed": false,
+      "menu": "open",
+      "a": {
+        "name": "A菜2号",
+        "spicy": false
+      },
+      "b": {
+        "name": "B菜2号",
+        "spicy": false
+      },
+      "myChoice": null,
+      "adjusted": null,
+      "voidedChoice": null
+    },
+    {
+      "date": "2077-09-15",
+      "weekday": 3,
+      "isToday": false,
+      "deadline": "2077-09-15T09:30:00+08:00",
+      "deadlinePassed": false,
+      "menu": "open",
+      "a": {
+        "name": "A菜3号",
+        "spicy": false
+      },
+      "b": {
+        "name": "B菜3号",
+        "spicy": true
+      },
+      "myChoice": null,
+      "adjusted": null,
+      "voidedChoice": null
+    },
+    {
+      "date": "2077-09-16",
+      "weekday": 4,
+      "isToday": false,
+      "deadline": "2077-09-16T09:30:00+08:00",
+      "deadlinePassed": false,
+      "menu": "open",
+      "a": {
+        "name": "A菜4号",
+        "spicy": false
+      },
+      "b": {
+        "name": "B菜4号",
+        "spicy": false
+      },
+      "myChoice": null,
+      "adjusted": null,
+      "voidedChoice": null
+    },
+    {
+      "date": "2077-09-17",
+      "weekday": 5,
+      "isToday": false,
+      "deadline": "2077-09-17T09:30:00+08:00",
+      "deadlinePassed": false,
+      "menu": "open",
+      "a": {
+        "name": "A菜5号",
+        "spicy": false
+      },
+      "b": {
+        "name": "B菜5号",
+        "spicy": true
+      },
+      "myChoice": "B",
+      "adjusted": null,
+      "voidedChoice": null
+    }
+  ]
+}

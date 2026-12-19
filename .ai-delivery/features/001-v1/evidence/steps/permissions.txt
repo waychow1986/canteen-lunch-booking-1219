@@ -1,0 +1,57 @@
+员工主导航链接: ["订餐","我的订餐","修改密码"]
+员工打开 /canteen/menu -> 🔒 | 你没有权限打开这个页面 | 如需使用，请联系行政部。 | 回到订餐 ；页面发出的接口请求: ["/api/me"]
+员工打开 /canteen/counts -> 🔒 | 你没有权限打开这个页面 | 如需使用，请联系行政部。 | 回到订餐 ；页面发出的接口请求: ["/api/me"]
+员工打开 /export -> 🔒 | 你没有权限打开这个页面 | 如需使用，请联系行政部。 | 回到订餐 ；页面发出的接口请求: ["/api/me"]
+员工打开 /admin/accounts -> 🔒 | 你没有权限打开这个页面 | 如需使用，请联系行政部。 | 回到订餐 ；页面发出的接口请求: ["/api/me"]
+员工打开 /admin/import -> 🔒 | 你没有权限打开这个页面 | 如需使用，请联系行政部。 | 回到订餐 ；页面发出的接口请求: ["/api/me"]
+员工 GET /api/menus/week?start=2077-09-13 -> 403 {"error":{"code":"FORBIDDEN","message":"你没有权限打开这个页面"}}
+员工 PUT /api/menus/week -> 403 {"error":{"code":"FORBIDDEN","message":"你没有权限打开这个页面"}}
+员工 POST /api/menus/2077-09-17/withdraw -> 403 {"error":{"code":"FORBIDDEN","message":"你没有权限打开这个页面"}}
+员工 GET /api/counts?date=2077-09-13 -> 403 {"error":{"code":"FORBIDDEN","message":"你没有权限打开这个页面"}}
+员工 GET /api/exports/months -> 403 {"error":{"code":"FORBIDDEN","message":"你没有权限打开这个页面"}}
+员工 GET /api/exports/monthly/summary?month=2077-09 -> 403 {"error":{"code":"FORBIDDEN","message":"你没有权限打开这个页面"}}
+员工 GET /api/exports/monthly?month=2077-09 -> 403 {"error":{"code":"FORBIDDEN","message":"你没有权限打开这个页面"}}
+员工 GET /api/accounts -> 403 {"error":{"code":"FORBIDDEN","message":"你没有权限打开这个页面"}}
+员工 GET /api/departments -> 403 {"error":{"code":"FORBIDDEN","message":"你没有权限打开这个页面"}}
+员工 POST /api/accounts -> 403 {"error":{"code":"FORBIDDEN","message":"你没有权限打开这个页面"}}
+员工 GET /api/accounts/70/pending-orders -> 403 {"error":{"code":"FORBIDDEN","message":"你没有权限打开这个页面"}}
+员工 POST /api/accounts/70/disable -> 403 {"error":{"code":"FORBIDDEN","message":"你没有权限打开这个页面"}}
+员工 POST /api/accounts/70/reset-password -> 403 {"error":{"code":"FORBIDDEN","message":"你没有权限打开这个页面"}}
+员工 GET /api/imports/template -> 403 {"error":{"code":"FORBIDDEN","message":"你没有权限打开这个页面"}}
+员工 POST /api/imports -> 403 {"error":{"code":"FORBIDDEN","message":"你没有权限打开这个页面"}}
+s3 GET /api/orders/week?start=2077-09-13&accountId=70 -> 400 {"error":{"code":"INVALID_PARAMETER","message":"查询参数 accountId 是不认识的参数","param":"accountId","reason":"UNKNOWN_PARAMETER"}}
+s3 GET /api/orders/week?start=2077-09-13&loginId=qa9-0rv5z-s1 -> 400 {"error":{"code":"INVALID_PARAMETER","message":"查询参数 loginId 是不认识的参数","param":"loginId","reason":"UNKNOWN_PARAMETER"}}
+s3 GET /api/orders/week?start=2077-09-13&userId=70 -> 400 {"error":{"code":"INVALID_PARAMETER","message":"查询参数 userId 是不认识的参数","param":"userId","reason":"UNKNOWN_PARAMETER"}}
+s3 GET /api/orders/70 -> 404 {"error":{"code":"NOT_FOUND","message":"找不到要访问的内容"}}
+s3 GET /api/accounts/70 -> 404 {"error":{"code":"NOT_FOUND","message":"找不到要访问的内容"}}
+s3 GET /api/orders/week/70?start=2077-09-13 -> 404 {"error":{"code":"NOT_FOUND","message":"找不到要访问的内容"}}
+s3 PUT 带 accountId=s1 -> 200 {"saved":["2077-09-17"],"rejected":[],"summary":{"A":0,"B":1,"NONE":0,"unselected":["2077-09-13","2077-09-14","2077-09-15","2077-09-16"]},"week":{"weekStart":"2077-09-13","weekEnd":"2077-09-17","now":"2077-09-10T16:00:00+08:00","menuReleased":true,"days":[{"date":"2077-09-13","weekday":1,"isToday":f
+s3 PUT 带 loginId=s1 -> 200 {"saved":["2077-09-17"],"rejected":[],"summary":{"A":0,"B":1,"NONE":0,"unselected":["2077-09-13","2077-09-14","2077-09-15","2077-09-16"]},"week":{"weekStart":"2077-09-13","weekEnd":"2077-09-17","now":
+s1 自己 9/17 仍为 NONE （预期 NONE，未被 s3 改动）
+s3 自己本周接口返回的字段: ["weekStart","weekEnd","now","menuReleased","days"] ["date","weekday","isToday","deadline","deadlinePassed","menu","a","b","myChoice","adjusted","voidedChoice"] ；含 s1 工号/姓名? false
+s3 打开 /order?week=2077-09-13&accountId=70 -> 顶栏/内容含 s1 信息? false ；显示的用户 🍱 午餐预订 qa9-0rv5z-s3 统计三 · QA9统计Y-0rv5z退出 订餐
+s3 打开 /my-orders?accountId=70 -> 顶栏/内容含 s1 信息? false ；显示的用户 🍱 午餐预订 qa9-0rv5z-s3 统计三 · QA9统计Y-0rv5z退出 我的订餐
+s3 打开 /my-orders?user=qa9-0rv5z-s1 -> 顶栏/内容含 s1 信息? false ；显示的用户 🍱 午餐预订 qa9-0rv5z-s3 统计三 · QA9统计Y-0rv5z退出 我的订餐
+GET /api/accounts 每项字段: ["id","loginId","name","department","role","status","disabledAt","createdAt","isSelf"] ；含 hash/password 字样? false
+GET /api/me 字段: ["id","loginId","name","department","role","mustChangePassword","now","today","thisWeekStart","nextWeekStart"]
+A001 订餐页下周: 订餐 | 每天 9:30 截止 | 本周 9/13–9/17 | 下周 9/20–9/24 | 食堂放出更后面一周的菜单后，这里会多出那一周，同样可以订。 | 每天选 A、B 或不吃，选好后点底部“保存”。没选的日子按不吃处理。 | 9 月 20 日 周一 | 截止 9/20 9:30 | AA菜1号 | BB菜1号 🌶 辣 | 不吃 | 还没选（不选按不吃处理） | 9 月 21 日 周二 |
+A001 为自己订 9/22 B: 已保存下周的选择：A 0 天、B 1 天、不吃 0 天；9/20、9/21、9/24 还没选（不选按不吃处理）。每天 9:30 前都可以再改。
+A001 我的订餐: 我的订餐 | 本周 9/13–9/17 | 9月13日 | 周一 | 还没选 （不选按不吃处理） | 已截止 | 9月14日 | 周二 | 还没选 （不选按不吃处理） | 已截止 | 9月15日 | 周三 | 还没选 （不选按不吃处理） | 已截止 | 9月16日 | 周四 | 还没选 （不选按不吃处理） | 已截止 | 9月17日 | 周五 | 还没选 （不选按不吃处理） | 已截止 | 下周 9/20–9/24 | 去改订 › | 9月20日 | 周一 | 还没选 （不选按不吃处理） | 9月21日 | 周二 | 还没选 （不选按不吃处理） | 9月22日 | 周三 | B | 套餐 B 
+食堂主导航链接: ["菜单管理","份数统计","月度导出","修改密码"]
+食堂打开 /admin/accounts -> 🔒 | 你没有权限打开这个页面 | 如需使用，请联系行政部。 | 回到菜单管理
+食堂打开 /admin/import -> 🔒 | 你没有权限打开这个页面 | 如需使用，请联系行政部。 | 回到菜单管理
+食堂打开 /order -> 🔒 | 你没有权限打开这个页面 | 如需使用，请联系行政部。 | 回到菜单管理
+食堂打开 /my-orders -> 🔒 | 你没有权限打开这个页面 | 如需使用，请联系行政部。 | 回到菜单管理
+食堂打开 /export -> 月度订餐次数导出 | 每人一行：工号、姓名、部门、当月次数。用于月底扣餐补。 | 月份 | 2026 年 12 月（本月） | 12 月还没结束。导出的是截至 12 月 19 日已过截止时间的次数，之后的日子不计入；月底请重新导出。 | 计
+食堂打开 /canteen/counts -> 份数统计 | 按 9:30 截止时仍订着的人数统计；停用账号的未截止订单已自动取消，不计入。 | 日期 | 12 月 14 日 周一 | 12 月 15 日 周二 | 12 月 16 日 周三 | 12 月 17 日 周四 | 12 月 1
+食堂 GET /api/accounts -> 403 {"error":{"code":"FORBIDDEN","message":"你没有权限打开这个页面"}}
+食堂 GET /api/departments -> 403 {"error":{"code":"FORBIDDEN","message":"你没有权限打开这个页面"}}
+食堂 POST /api/accounts -> 403 {"error":{"code":"FORBIDDEN","message":"你没有权限打开这个页面"}}
+食堂 POST /api/accounts/70/disable -> 403 {"error":{"code":"FORBIDDEN","message":"你没有权限打开这个页面"}}
+食堂 POST /api/accounts/70/reset-password -> 403 {"error":{"code":"FORBIDDEN","message":"你没有权限打开这个页面"}}
+食堂 GET /api/imports/template -> 403 {"error":{"code":"FORBIDDEN","message":"你没有权限打开这个页面"}}
+食堂 GET /api/orders/weeks -> 403 {"error":{"code":"FORBIDDEN","message":"你没有权限打开这个页面"}}
+食堂 GET /api/exports/months -> 200 {"currentMonth":"2026-12","months":["2026-12"]}
+食堂 POST /api/imports -> 403 {"error":{"code":"FORBIDDEN","message":"你没有权限打开这个页面"}}
+行政 GET /api/menus/week?start=2077-09-13 -> 403 FORBIDDEN
+行政 GET /api/counts?date=2077-09-13 -> 403 FORBIDDEN

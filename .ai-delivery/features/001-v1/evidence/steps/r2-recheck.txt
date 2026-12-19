@@ -1,0 +1,17 @@
+# 第 2 轮重验（recheck round 2，basis=failed，items=AC-114、LF-002）
+# 环境：AIDH_SERVICE_WEB_URL（candidateSha 136cbc0e5a54），2026-12-19，真实时钟（未用测试时钟）
+# 账号：A001（行政管理员）、QA-C01（食堂管理员）、QA-E01（员工），口令 E2E_ACCOUNT_PASSWORD（证据中不出现）
+# 操作记录全文见 steps/r2-run.txt（Playwright Chromium 临时脚本，放在仓库外，用完即弃）
+
+AC-114 复现步骤
+1. 新开浏览器上下文（无 Cookie），视口 1440×900，依次打开：/、/order、/order?week=2026-12-21、/my-orders、/password、/canteen/menu、/canteen/counts、/export、/admin/accounts、/admin/import、/index.html、/no-such-page。
+2. 每个地址看最终地址与页面文字；对 / 截图（screens/r2-unauth-root-1440.png）。
+3. 视口 390×844 重复 1～2（screens/r2-unauth-root-390.png）。
+4. 分别用 A001、QA-C01、QA-E01 登录后打开 /，看是否报错、转到哪里（screens/r2-loggedin-root-*-1440.png）。
+5. curl 未登录 GET /、/assets/、/order，记录状态与内容类型（r2-root-path.txt）。
+
+LF-002 复现步骤
+1. A001 在 390×844 视口登录，依次打开 /order、/my-orders、/password、/admin/accounts、/admin/import、/export；读顶栏各文字的位置与是否被截断、底部导航与当前项（aria-current），截图 screens/r2-lf002-A001-*-390.png。
+2. QA-E01 在 390×844 登录，打开 /order、/my-orders、/password，同样记录并截图。
+3. QA-C01 在 390×844 打开 /canteen/menu、/canteen/counts（只作对照观察，LF-002 不含食堂管理员）。
+4. A001 在 1440 打开 /admin/accounts，确认电脑宽度顶栏（screens/r2-lf002-A001-admin-accounts-1440.png）。

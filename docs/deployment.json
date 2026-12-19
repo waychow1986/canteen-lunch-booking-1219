@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 2,
+  "services": [
+    {
+      "name": "web",
+      "description": "午餐预订系统：同一个 Node.js 进程提供 JSON 接口（/api/*）与网页（React 单页应用的静态文件），连接依赖 db。",
+      "build": {
+        "context": ".",
+        "file": "Dockerfile"
+      },
+      "port": 8080,
+      "healthPath": "/healthz",
+      "exposed": true
+    }
+  ],
+  "testEnvironmentSetupCommands": [
+    "bash e2e/scripts/setup-test-env.sh"
+  ],
+  "testIdentities": [
+    {
+      "name": "E2E_ACCOUNT_PASSWORD",
+      "purpose": "核验与端到端用例用的内部账号口令：准备命令把预置行政管理员 A001 的密码设成它，并用它建好核验账号 QA-C01（食堂管理员）与 QA-E01（员工，部门“核验部”）。值须至少 8 位并同时包含字母和数字。"
+    }
+  ],
+  "externalDomains": [
+    {
+      "domain": "registry.npmjs.org",
+      "purpose": "安装应用与端到端用例的 npm 依赖（构建镜像时的 npm ci、开发者命令与端到端命令中的 npm ci）",
+      "stages": ["build", "install", "test"]
+    },
+    {
+      "domain": "registry-1.docker.io",
+      "purpose": "构建镜像时拉取基础镜像 node:22-bookworm-slim",
+      "stages": ["build"]
+    },
+    {
+      "domain": "auth.docker.io",
+      "purpose": "拉取 Docker Hub 基础镜像时的匿名令牌",
+      "stages": ["build"]
+    },
+    {
+      "domain": "production.cloudflare.docker.com",
+      "purpose": "Docker Hub 基础镜像的层文件下载",
+      "stages": ["build"]
+    }
+  ],
+  "operations": {
+    "errorLogRules": [
+      {
+        "name": "app-error-log",
+        "kind": "structured",
+        "field": "level",
+        "values": ["error", "fatal"],
+        "messageField": "msg",
+        "severity": "high"
+      }
+    ]
+  }
+}
