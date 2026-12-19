@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>无权限 · 午餐预订</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="mobile-app">
+<div class="proto-bar"><b>原型说明</b> 员工直接输入菜单管理、份数统计、导出、账号管理、名单导入的地址时看到这一页；食堂管理员打开账号管理、名单导入时同样。 <a href="index.html">← 原型目录</a></div>
+<header class="topbar">
+  <div class="brand">🍱 午餐预订</div>
+  <nav class="topnav desk">
+    <a href="order.html">订餐</a>
+    <a href="my-orders.html">我的订餐</a>
+    <a href="password.html">修改密码</a>
+  </nav>
+  <div class="user"><span class="uname">10235 张晓雨 · 研发一部</span><a href="login.html">退出</a></div>
+</header>
+<div class="page narrow">
+  <div class="card empty">
+    <div class="big">🔒</div>
+    <p><b>你没有权限打开这个页面</b></p>
+    <p class="small">如需使用，请联系行政部。</p>
+    <a class="btn primary" href="order.html">回到订餐</a>
+  </div>
+</div>
+<nav class="tabbar">
+  <a href="order.html"><span class="ico">🍱</span>订餐</a>
+  <a href="my-orders.html"><span class="ico">📋</span>我的订餐</a>
+  <a href="password.html"><span class="ico">🔑</span>密码</a>
+</nav>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>份数统计 · 午餐预订</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-default-role="canteen">
+<div class="proto-bar"><b>原型状态</b>
+  <button data-state-btn="after">今天 9:31（已截止）</button>
+  <button data-state-btn="before">今天 9:12（未截止）</button>
+  <button data-state-btn="closed">选了不开餐的日子</button>
+  <a href="index.html">← 原型目录</a>
+</div>
+<header class="topbar">
+  <div class="brand">🍱 午餐预订 <small>食堂管理</small></div>
+  <nav class="topnav">
+    <a href="canteen-menu.html">菜单管理</a>
+    <a href="canteen-counts.html" class="active">份数统计</a>
+    <a href="export.html?role=canteen">月度导出</a>
+    <a href="password.html?role=canteen">修改密码</a>
+  </nav>
+  <div class="user"><span class="uname">C001 王建国 · 食堂管理员</span><a href="login.html">退出</a></div>
+</header>
+
+<div class="page">
+  <div class="page-head">
+    <div>
+      <h1>份数统计</h1>
+      <p class="small muted">按 9:30 截止时仍订着的人数统计；停用账号的未截止订单已自动取消，不计入。</p>
+    </div>
+    <div class="row">
+      <label class="small muted">日期</label>
+      <select style="width:auto">
+        <option>12 月 21 日 周一</option><option>12 月 22 日 周二</option><option>12 月 23 日 周三</option>
+        <option selected>12 月 24 日 周四（今天）</option><option>12 月 25 日 周五</option>
+        <option>12 月 28 日 周一</option><option>12 月 29 日 周二</option>
+      </select>
+      <span class="tbd">待定 R10</span>
+    </div>
+  </div>
+
+  <div class="alert ok hidden" data-show="after">🔒 已截止（9:30），份数不再变化，可以按此备菜。</div>
+  <div class="alert warn hidden" data-show="before">⏳ 尚未截止（9:30 截止，现在 9:12），员工还可以改订，数字可能变化。</div>
+
+  <div class="card empty hidden" data-show="closed">
+    <div class="big">🚫</div>
+    <p><b>12 月 25 日（周五）不开餐</b></p>
+    <p class="small">这天的菜单已于 12/23 16:40 撤掉，没有份数。</p>
+  </div>
+
+  <div data-hide="closed">
+    <div class="stats">
+      <div class="stat"><div class="label">合计</div><div class="value" data-show="after">224</div><div class="value hidden" data-show="before">222</div><div class="sub">份</div></div>
+      <div class="stat"><div class="label">A 土豆烧排骨饭</div><div class="value" data-show="after">126</div><div class="value hidden" data-show="before">121</div><div class="sub">份</div></div>
+      <div class="stat"><div class="label">B 水煮肉片饭 <span class="tag spicy">辣</span></div><div class="value" data-show="after">98</div><div class="value hidden" data-show="before">101</div><div class="sub">份</div></div>
+    </div>
+
+    <div class="card flat">
+      <div class="row" style="padding:10px 12px;border-bottom:1px solid var(--line)"><b class="grow">按部门</b><span class="small muted">部门按员工当前所属部门</span></div>
+      <div class="table-wrap">
+      <table data-show="after">
+        <tr><th>部门</th><th class="num">A</th><th class="num">B</th><th class="num">合计</th></tr>
+        <tr><td>研发一部</td><td class="num">28</td><td class="num">21</td><td class="num">49</td></tr>
+        <tr><td>研发二部</td><td class="num">22</td><td class="num">18</td><td class="num">40</td></tr>
+        <tr><td>销售部</td><td class="num">19</td><td class="num">16</td><td class="num">35</td></tr>
+        <tr><td>产品部</td><td class="num">15</td><td class="num">12</td><td class="num">27</td></tr>
+        <tr><td>市场部</td><td class="num">14</td><td class="num">10</td><td class="num">24</td></tr>
+        <tr><td>行政部</td><td class="num">11</td><td class="num">8</td><td class="num">19</td></tr>
+        <tr><td>财务部</td><td class="num">9</td><td class="num">7</td><td class="num">16</td></tr>
+        <tr><td>人事部</td><td class="num">8</td><td class="num">6</td><td class="num">14</td></tr>
+        <tr class="total"><td>合计</td><td class="num">126</td><td class="num">98</td><td class="num">224</td></tr>
+      </table>
+      <table class="hidden" data-show="before">
+        <tr><th>部门</th><th class="num">A</th><th class="num">B</th><th class="num">合计</th></tr>
+        <tr><td>研发一部</td><td class="num">27</td><td class="num">22</td><td class="num">49</td></tr>
+        <tr><td>研发二部</td><td class="num">21</td><td class="num">19</td><td class="num">40</td></tr>
+        <tr><td>销售部</td><td class="num">18</td><td class="num">16</td><td class="num">34</td></tr>
+        <tr><td>产品部</td><td class="num">15</td><td class="num">12</td><td class="num">27</td></tr>
+        <tr><td>市场部</td><td class="num">13</td><td class="num">11</td><td class="num">24</td></tr>
+        <tr><td>行政部</td><td class="num">11</td><td class="num">8</td><td class="num">19</td></tr>
+        <tr><td>财务部</td><td class="num">8</td><td class="num">7</td><td class="num">15</td></tr>
+        <tr><td>人事部</td><td class="num">8</td><td class="num">6</td><td class="num">14</td></tr>
+        <tr class="total"><td>合计</td><td class="num">121</td><td class="num">101</td><td class="num">222</td></tr>
+      </table>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

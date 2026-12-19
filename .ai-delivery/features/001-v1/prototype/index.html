@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>午餐预订系统 · 原型目录</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+  <div class="card">
+    <h1>午餐预订系统 · 原型（第 1 轮）</h1>
+    <p class="muted">静态原型，数据写死。演示日期：<b>2026 年 12 月 24 日（周四）</b>；本周 = 12/21–12/25，下周 = 12/28–2027/1/1（1/1 元旦未放菜单）。截止时间为当天 9:30（北京时间）。</p>
+    <p class="small">页面顶部深色条是<b>原型状态条</b>，用来切换同一页面的不同状态（如 9:30 前 / 后、为空、出错），不是产品界面。标有 <span class="tbd">待定 R1</span> 的地方是意图里没有写、原型先按推荐做法画出的规则，清单见 <a href="ROUNDS.md">ROUNDS.md</a>。</p>
+  </div>
+
+  <div class="map">
+    <div class="card">
+      <h2>公共</h2>
+      <ul>
+        <li><a href="login.html">登录</a>（正常 / 密码错误 / 账号已停用 / 连续输错锁定）</li>
+        <li><a href="password.html">修改密码</a>（所有角色；含首次登录须改密码）</li>
+        <li><a href="forbidden.html">无权限</a>（员工直接打开管理页面时）</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>员工（手机为主）</h2>
+      <p class="small muted">建议把浏览器缩到 375 像素宽查看。</p>
+      <ul>
+        <li><a href="order.html">订餐</a> — 本周 / 下周一次选好（AC1–AC4、AC11）
+          <div class="small">状态：<a href="order.html?s=next">下周未选</a> · <a href="order.html?s=saved">下周已保存</a> · <a href="order.html?s=this-before">本周·今天 9:12 可改</a> · <a href="order.html?s=this-after">本周·今天 9:31 已截止</a> · <a href="order.html?s=late">截止后提交被拒</a> · <a href="order.html?s=nomenu">下周菜单还没放</a></div></li>
+        <li><a href="my-orders.html">我的订餐</a> — 本周、下周一览：A / B / 不吃 / 还没选、菜单有调整、当天不开餐（AC5、AC6、AC15）
+          <div class="small">状态：<a href="my-orders.html?s=before">今天 9:12</a> · <a href="my-orders.html?s=after">今天 9:31</a></div></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>食堂管理员</h2>
+      <ul>
+        <li><a href="canteen-menu.html">菜单管理</a>（AC1、AC6、AC15）
+          <div class="small">状态：<a href="canteen-menu.html?s=next">下周（编辑中）</a> · <a href="canteen-menu.html?s=new">下周还没放</a> · <a href="canteen-menu.html?s=this">本周（部分已截止）</a> · <a href="canteen-menu.html?s=invalid">填写不完整</a> · <a href="canteen-menu.html?s=late">截止后修改被拒</a></div></li>
+        <li><a href="canteen-counts.html">份数统计</a>（AC7、AC10）
+          <div class="small">状态：<a href="canteen-counts.html?s=after">9:30 以后</a> · <a href="canteen-counts.html?s=before">9:30 以前</a> · <a href="canteen-counts.html?s=closed">当天不开餐</a></div></li>
+        <li><a href="export.html?role=canteen">月度导出</a>（AC8，与行政共用）</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>行政管理员</h2>
+      <ul>
+        <li><a href="admin-accounts.html">账号管理</a> — 新建、停用 / 启用、重置密码、搜索（AC9、AC10、AC12）
+          <div class="small">状态：<a href="admin-accounts.html?s=list">列表</a> · <a href="admin-accounts.html?s=search-empty">搜索无结果</a></div></li>
+        <li><a href="admin-import.html">名单导入</a>（AC14）
+          <div class="small">状态：<a href="admin-import.html?s=upload">选择文件</a> · <a href="admin-import.html?s=result">10 行中 2 行有问题</a> · <a href="admin-import.html?s=allok">全部成功</a> · <a href="admin-import.html?s=badfile">文件不对</a></div></li>
+        <li><a href="export.html?role=admin">月度导出</a>（AC8）
+          <div class="small">状态：<a href="export.html?role=admin&amp;s=ready">选好月份</a> · <a href="export.html?role=admin&amp;s=current">当月未结束</a> · <a href="export.html?role=admin&amp;s=file">导出文件样例</a></div></li>
+        <li>行政管理员为自己订餐：<a href="order.html?role=admin">订餐（行政视角）</a> · <a href="my-orders.html?role=admin">我的订餐（行政视角）</a>（AC13）</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>各角色能看到的菜单（AC13、AC16）</h2>
+    <div class="table-wrap">
+    <table>
+      <tr><th>功能</th><th>员工</th><th>食堂管理员</th><th>行政管理员</th></tr>
+      <tr><td>订餐、我的订餐</td><td>✔</td><td>—（需另建员工账号）</td><td>✔</td></tr>
+      <tr><td>菜单管理、份数统计</td><td>—</td><td>✔</td><td>—</td></tr>
+      <tr><td>月度导出</td><td>—</td><td>✔</td><td>✔</td></tr>
+      <tr><td>账号管理、名单导入</td><td>—</td><td>—</td><td>✔</td></tr>
+      <tr><td>修改密码</td><td>✔</td><td>✔</td><td>✔</td></tr>
+    </table>
+    </div>
+    <p class="small muted" style="margin-top:8px">看不到的功能不出现在导航里；直接输入地址打开时显示“无权限”页。</p>
+  </div>
+</div>
+</body>
+</html>

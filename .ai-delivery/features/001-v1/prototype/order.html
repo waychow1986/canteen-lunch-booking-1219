@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>订餐 · 午餐预订</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="mobile-app">
+<div class="proto-bar"><b>原型状态</b>
+  <button data-state-btn="next">下周（未选）</button>
+  <button data-state-btn="saved">下周已保存</button>
+  <button data-state-btn="this-before">本周 · 今天 9:12</button>
+  <button data-state-btn="this-after">本周 · 今天 9:31</button>
+  <button data-state-btn="late">截止后提交被拒</button>
+  <button data-state-btn="nomenu">下周菜单还没放</button>
+  <a href="index.html">← 原型目录</a>
+</div>
+<header class="topbar">
+  <div class="brand">🍱 午餐预订</div>
+  <nav class="topnav desk">
+    <a href="order.html" class="active">订餐</a>
+    <a href="my-orders.html">我的订餐</a>
+    <a href="admin-accounts.html" data-role-only="admin">账号管理</a>
+    <a href="admin-import.html" data-role-only="admin">名单导入</a>
+    <a href="export.html" data-role-only="admin">月度导出</a>
+    <a href="password.html">修改密码</a>
+  </nav>
+  <div class="user"><span class="uname" data-role-only="employee">10235 张晓雨 · 研发一部</span><span class="uname" data-role-only="admin">A001 何晓兰 · 行政部</span><a href="login.html">退出</a></div>
+</header>
+
+<div class="page narrow">
+  <div class="row" style="margin-bottom:10px">
+    <h1 class="grow">订餐</h1>
+    <span class="small muted">每天 9:30 截止</span>
+  </div>
+
+  <!-- 周切换 -->
+  <div class="row" style="margin-bottom:12px">
+    <button class="btn grow" data-goto-state="this-before" data-show="next saved late nomenu">本周 12/21–12/25</button>
+    <button class="btn primary grow hidden" data-show="this-before this-after late">本周 12/21–12/25</button>
+    <button class="btn primary grow" data-show="next saved nomenu">下周 12/28–1/1</button>
+    <button class="btn grow hidden" data-goto-state="next" data-show="this-before this-after late">下周 12/28–1/1</button>
+  </div>
+
+  <p class="small muted" style="margin:-4px 0 12px">食堂放出更后面一周的菜单后，这里会多出那一周，同样可以订。</p>
+
+  <!-- ===== 下周：菜单还没放 ===== -->
+  <div class="card empty hidden" data-show="nomenu">
+    <div class="big">🗓️</div>
+    <p><b>下周菜单还没放出</b></p>
+    <p class="small">食堂一般在周五下午放下周菜单，放出后就能在这里订。</p>
+  </div>
+
+  <!-- ===== 下周 ===== -->
+  <div class="hidden" data-show="next saved">
+    <div class="alert ok hidden" data-show="saved">已保存下周的选择：A 1 天、B 1 天、不吃 1 天；12/31 还没选（不选按不吃处理）。每天 9:30 前都可以再改。</div>
+    <p class="small muted" data-show="next">每天选 A、B 或不吃，选好后点底部“保存”。没选的日子按不吃处理。</p>
+
+    <div class="day">
+      <div class="day-head"><span class="date">12 月 28 日 周一</span><span class="small muted">截止 12/28 9:30</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="n1"><span class="name"><span class="code">A</span>黄焖鸡米饭</span></label>
+        <label class="opt"><input type="radio" name="n1" data-checked-in="saved"><span class="name"><span class="code">B</span>剁椒鱼块饭 <span class="tag spicy">🌶 辣</span></span></label>
+        <label class="opt none"><input type="radio" name="n1"><span class="name">不吃</span></label>
+      </div>
+    </div>
+    <div class="day">
+      <div class="day-head"><span class="date">12 月 29 日 周二</span><span class="small muted">截止 12/29 9:30</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="n2" data-checked-in="saved"><span class="name"><span class="code">A</span>咖喱鸡排饭</span></label>
+        <label class="opt"><input type="radio" name="n2"><span class="name"><span class="code">B</span>回锅肉饭 <span class="tag spicy">🌶 辣</span></span></label>
+        <label class="opt none"><input type="radio" name="n2"><span class="name">不吃</span></label>
+      </div>
+    </div>
+    <div class="day">
+      <div class="day-head"><span class="date">12 月 30 日 周三</span><span class="small muted">截止 12/30 9:30</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="n3"><span class="name"><span class="code">A</span>香菇滑鸡饭</span></label>
+        <label class="opt"><input type="radio" name="n3"><span class="name"><span class="code">B</span>酸菜鱼饭 <span class="tag spicy">🌶 辣</span></span></label>
+        <label class="opt none"><input type="radio" name="n3" data-checked-in="saved"><span class="name">不吃</span></label>
+      </div>
+    </div>
+    <div class="day">
+      <div class="day-head"><span class="date">12 月 31 日 周四</span><span class="small muted">截止 12/31 9:30</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="n4"><span class="name"><span class="code">A</span>卤肉饭</span></label>
+        <label class="opt"><input type="radio" name="n4"><span class="name"><span class="code">B</span>小炒黄牛肉饭 <span class="tag spicy">🌶 辣</span></span></label>
+        <label class="opt none"><input type="radio" name="n4"><span class="name">不吃</span></label>
+      </div>
+    </div>
+    <div class="day closed">
+      <div class="day-head"><span class="date">1 月 1 日 周五</span><span class="tag closed">不开餐</span></div>
+      <p class="small muted" style="margin:0">食堂没有放这天的菜单，不能订。</p>
+    </div>
+
+    <div class="sticky-submit">
+      <button class="btn primary block" data-goto-state="saved">保存下周选择</button>
+    </div>
+  </div>
+
+  <!-- ===== 本周 ===== -->
+  <div class="hidden" data-show="this-before this-after late">
+    <div class="alert error hidden" data-show="late">
+      <b>12 月 24 日（周四）已过截止时间 9:30，这天的修改没有保存</b>，仍为 A 土豆烧排骨饭。同一次提交里其他未截止日子的修改照常保存。
+      <span class="tbd">待定 R17</span>
+    </div>
+    <div class="alert info hidden" data-show="this-before">今天的订餐 9:30 截止，还剩 18 分钟。</div>
+
+    <div class="day locked">
+      <div class="day-head"><span class="date">12 月 21 日 周一</span><span class="tag locked">🔒 已截止</span></div>
+      <p style="margin:0"><b>A</b> 红烧鸡腿饭</p>
+    </div>
+    <div class="day locked">
+      <div class="day-head"><span class="date">12 月 22 日 周二</span><span class="tag locked">🔒 已截止</span></div>
+      <p style="margin:0"><b>B</b> 鱼香肉丝饭 <span class="tag spicy">🌶 辣</span></p>
+    </div>
+    <div class="day locked">
+      <div class="day-head"><span class="date">12 月 23 日 周三</span><span class="tag locked">🔒 已截止</span></div>
+      <p style="margin:0" class="muted">不吃</p>
+    </div>
+
+    <!-- 今天：9:30 前可改 -->
+    <div class="day hidden" data-show="this-before" style="border-color:var(--primary)">
+      <div class="day-head"><span class="date">12 月 24 日 周四 · 今天</span><span class="small" style="color:var(--warn)">今天 9:30 截止</span></div>
+      <div class="alert warn" style="margin-bottom:8px;padding:6px 10px">
+        <span class="tag changed">菜单有调整</span> 你订的 A 由“糖醋排骨饭”换成了“土豆烧排骨饭”。
+      </div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="t4" checked><span class="name"><span class="code">A</span>土豆烧排骨饭</span></label>
+        <label class="opt"><input type="radio" name="t4"><span class="name"><span class="code">B</span>水煮肉片饭 <span class="tag spicy">🌶 辣</span></span></label>
+        <label class="opt none"><input type="radio" name="t4"><span class="name">不吃（取消今天的订餐）</span></label>
+      </div>
+      <p class="small muted" style="margin:6px 0 0">取消订餐就是改成“不吃”。 <span class="tbd">待定 R16</span></p>
+    </div>
+    <!-- 今天：9:30 后锁定 -->
+    <div class="day locked hidden" data-show="this-after late">
+      <div class="day-head"><span class="date">12 月 24 日 周四 · 今天</span><span class="tag locked">🔒 已截止</span></div>
+      <p style="margin:0 0 4px"><b>A</b> 土豆烧排骨饭 <span class="tag changed">菜单有调整</span></p>
+      <p class="small muted" style="margin:0">原为“糖醋排骨饭”。已过 9:30，今天不能再改。</p>
+    </div>
+
+    <div class="day closed">
+      <div class="day-head"><span class="date">12 月 25 日 周五</span><span class="tag closed">当天不开餐</span></div>
+      <p class="small" style="margin:0;color:var(--danger)">食堂已撤掉这天的菜单，你原来订的 B 已作废，不计次数。</p>
+    </div>
+
+    <div class="sticky-submit" data-show="this-before">
+      <button class="btn primary block" data-toast="已保存本周的选择">保存本周选择</button>
+    </div>
+    <p class="small muted" data-show="this-after late" style="text-align:center">本周已没有可改的日子。</p>
+  </div>
+</div>
+
+<nav class="tabbar">
+  <a href="order.html" class="active"><span class="ico">🍱</span>订餐</a>
+  <a href="my-orders.html"><span class="ico">📋</span>我的订餐</a>
+  <a href="password.html"><span class="ico">🔑</span>密码</a>
+</nav>
+<script src="app.js"></script>
+</body>
+</html>

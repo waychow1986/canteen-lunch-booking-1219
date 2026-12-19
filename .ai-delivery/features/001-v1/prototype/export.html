@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>月度导出 · 午餐预订</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .xls { border: 1px solid #c9ced6; font-size: 13px; }
+  .xls th, .xls td { border: 1px solid #dfe3e8; padding: 4px 8px; font-size: 13px; }
+  .xls th { background: #eef1f4; color: #333; }
+  .xls .rn { background: #f3f4f6; color: #888; text-align: center; width: 36px; }
+  .filebar { display:flex; align-items:center; gap:8px; padding:8px 12px; background:#217346; color:#fff; font-size:13px; border-radius: 8px 8px 0 0; }
+</style>
+</head>
+<body data-default-role="admin">
+<div class="proto-bar"><b>原型状态</b>
+  <button data-state-btn="ready">选好月份（11 月）</button>
+  <button data-state-btn="current">选了当月（未结束）</button>
+  <button data-state-btn="file">导出文件样例</button>
+  <a href="export.html?role=canteen">食堂管理员视角</a> · <a href="export.html?role=admin">行政管理员视角</a>
+  <a href="index.html">← 原型目录</a>
+</div>
+<header class="topbar">
+  <div class="brand">🍱 午餐预订 <small data-role-only="canteen">食堂管理</small><small data-role-only="admin">行政管理</small></div>
+  <nav class="topnav">
+    <a href="order.html" data-role-only="admin">订餐</a>
+    <a href="my-orders.html" data-role-only="admin">我的订餐</a>
+    <a href="admin-accounts.html" data-role-only="admin">账号管理</a>
+    <a href="admin-import.html" data-role-only="admin">名单导入</a>
+    <a href="canteen-menu.html" data-role-only="canteen">菜单管理</a>
+    <a href="canteen-counts.html" data-role-only="canteen">份数统计</a>
+    <a href="export.html" class="active">月度导出</a>
+    <a href="password.html">修改密码</a>
+  </nav>
+  <div class="user"><span class="uname" data-role-only="canteen">C001 王建国 · 食堂管理员</span><span class="uname" data-role-only="admin">A001 何晓兰 · 行政管理员</span><a href="login.html">退出</a></div>
+</header>
+
+<div class="page narrow" style="max-width:720px">
+  <h1>月度订餐次数导出</h1>
+  <p class="small muted">每人一行：工号、姓名、部门、当月次数。用于月底扣餐补。</p>
+
+  <div class="card">
+    <label class="field"><span>月份</span>
+      <select data-hide="current"><option>2026 年 12 月</option><option selected>2026 年 11 月</option><option>2026 年 10 月</option><option>2026 年 9 月</option></select>
+      <select class="hidden" data-show="current"><option selected>2026 年 12 月（本月）</option><option>2026 年 11 月</option><option>2026 年 10 月</option></select>
+    </label>
+    <div class="alert warn hidden" data-show="current">12 月还没结束。导出的是截至 <b>12 月 24 日</b>已过截止时间的次数，之后的日子不计入；月底请重新导出。 <span class="tbd">待定 R6</span></div>
+    <div style="background:#fafbfc;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:12px" class="small">
+      <b>计数口径</b>
+      <ul style="margin:4px 0 0;padding-left:18px">
+        <li>某天过了 9:30 截止时仍订着 A 或 B，算 1 次；订了没来吃的照算；</li>
+        <li>9:30 前取消的、选“不吃”的、没选的、当天不开餐的，不算；</li>
+        <li>全部在册员工都列出，没订的记 0；当月订过餐后被停用的员工也列出。</li>
+      </ul>
+    </div>
+    <div class="row">
+      <span class="small muted grow" data-hide="current">11 月共 20 个开餐日 · 将导出 312 人</span>
+      <span class="small muted grow hidden" data-show="current">12 月已截止 17 个开餐日 · 将导出 309 人</span>
+      <button class="btn primary" data-goto-state="file">⬇ 导出 Excel</button>
+    </div>
+  </div>
+
+  <!-- 文件样例 -->
+  <div class="hidden" data-show="file">
+    <div class="alert ok">已生成 <b>订餐次数_2026年11月.xlsx</b>，浏览器开始下载。下面是文件内容样例。</div>
+    <div class="filebar">📗 订餐次数_2026年11月.xlsx · 工作表“2026年11月”</div>
+    <div class="table-wrap">
+    <table class="xls">
+      <tr><th class="rn"></th><th>工号</th><th>姓名</th><th>部门</th><th>当月次数</th></tr>
+      <tr><td class="rn">1</td><td>10001</td><td>陈立</td><td>财务部</td><td class="num">18</td></tr>
+      <tr><td class="rn">2</td><td>10002</td><td>刘芳</td><td>财务部</td><td class="num">0</td></tr>
+      <tr><td class="rn">…</td><td colspan="4" class="muted">…</td></tr>
+      <tr><td class="rn">146</td><td>10235</td><td>张晓雨</td><td>研发一部</td><td class="num">3</td></tr>
+      <tr><td class="rn">147</td><td>10236</td><td>赵磊</td><td>研发一部</td><td class="num">12</td></tr>
+      <tr><td class="rn">148</td><td>10241</td><td>孙浩</td><td>研发一部</td><td class="num">7</td></tr>
+      <tr><td class="rn">…</td><td colspan="4" class="muted">…</td></tr>
+      <tr><td class="rn">312</td><td>A001</td><td>何晓兰</td><td>行政部</td><td class="num">16</td></tr>
+    </table>
+    </div>
+    <div class="tbd-note">行按部门、再按工号排序；第一行是表头，没有合计行，文件里不标注“已停用”。<b>待定 R7</b></div>
+    <div class="card small" style="margin-top:8px">
+      <b>样例说明</b>
+      <ul style="margin:4px 0 0;padding-left:18px">
+        <li>10235 张晓雨：11 月有 3 天过了 9:30 仍订着 A 或 B（其中 1 天没来吃）、1 天 9:30 前取消、2 天选“不吃” → <b>3 次</b>。</li>
+        <li>10241 孙浩：11 月 20 日离职停用，停用前已截止的 7 次照常列出。</li>
+        <li>10002 刘芳：整月没订 → 0。</li>
+        <li>文件不含手机号、邮箱（本系统不收集）。</li>
+      </ul>
+    </div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
