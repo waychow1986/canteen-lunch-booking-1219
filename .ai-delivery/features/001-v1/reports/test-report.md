@@ -1,4 +1,15 @@
-# 测试报告：员工中午提前订餐（午餐预订系统）· 第 9 步独立核验 · 第 1 轮
+# 测试报告：员工中午提前订餐（午餐预订系统）· 第 9 步独立核验 · 第 2 轮（重验）
+
+## 第 2 轮重验范围
+
+- 测试环境：`AIDH_SERVICE_WEB_URL`（服务 `web`，candidateSha 136cbc0e5a54），2026-12-19，真实时钟。
+- 范围：`recheck.round = 2`、`basis = failed`、`items` = AC-114、LF-002。只重验这两条，`results` 只写这两条；其余 49 条由平台沿用第 1 轮结论（下文保留第 1 轮记录）。
+- 理由：提示给出了 `items`，按规则只重验列出的条目。实现报告“修复说明”写的可能影响面（AC13、AC16、AC11、LF-008）不在本轮范围；本轮顺带看到的相关现象（登录后打开 `/` 按角色转首页、电脑宽度顶栏不变、员工 390 顶栏不变）记在两条的“实际”里，不另出结论。
+- 第 2 轮结论：AC-114 达标；LF-002 达标。证据：`evidence/steps/r2-recheck.txt`（复现步骤）、`evidence/steps/r2-run.txt`（操作记录）、`evidence/r2-root-path.txt`、`evidence/screens/r2-*.png`。
+
+---
+
+# 第 1 轮记录（AC-114、LF-002 已由第 2 轮重验替代）
 
 - 测试环境：`AIDH_SERVICE_WEB_URL`（服务 `web`，candidateSha 08dd787be034），健康检查 200。
 - 核验范围：`recheck.round = 1`、`items = null`、`verificationScope = full`，全部条目都验：意图 AC1～AC16、规格新增 AC-101～AC-117、观感检查点 LF-001～LF-018。
@@ -49,9 +60,10 @@
 
 ## 进度
 
-- 已验：全部 51 条（AC1～AC16、AC-101～AC-117、LF-001～LF-018）
+- 第 1 轮：已验全部 51 条（AC1～AC16、AC-101～AC-117、LF-001～LF-018）。
+- 第 2 轮（重验 AC-114、LF-002）：已验 AC-114（达标）、LF-002（达标）。
 - 剩余：无
-- 下一步：提交结果信封
+- 下一步：提交第 2 轮结果信封
 
 ## 逐条结论
 
@@ -85,7 +97,13 @@
 - 实际：三个密码都停在本页，新密码框标红并在下方写“至少 8 位，且同时包含字母和数字。”；两次不一致时第二个框下写“两次输入的新密码不一致。”；四次之后 `mustChangePassword` 仍为 true（未保存）；当前密码不对见 AC12。
 - 证据：`evidence/steps/auth.txt`；`evidence/screens/auth-05-pw-abc12-390.png`、`auth-06-pw-abcdefgh-390.png`、`auth-07-pw-12345678-390.png`、`auth-08-pw-mismatch-390.png`、`auth-15-change-pw-current-wrong-390.png`。
 
-### AC-114 没有登录时打开任何页面都转到登录页 — 不达标（not-met，产品缺陷 / functional-defect）
+### AC-114 没有登录时打开任何页面都转到登录页 — 第 2 轮：达标（met）
+
+- 预期：没有登录时打开站点任何页面（含站点首页地址 `/`），都转到登录页（FR-001、AC-114）；桌面与手机一样。
+- 第 2 轮实际：无 Cookie 的新浏览器上下文，1440 与 390 两种视口，打开 `/`、`/order`、`/order?week=2026-12-21`、`/my-orders`、`/password`、`/canteen/menu`、`/canteen/counts`、`/export`、`/admin/accounts`、`/admin/import`、`/index.html`、`/no-such-page`，最终都停在登录页（`/` → `/login`，其余 → `/login?next=…`），页面显示“午餐预订 / 工号 / 登录名 / 密码 / 登录”，不再出现 JSON 报错。curl 未登录 GET `/` 返回 200 `text/html`（应用页面）。已登录时打开 `/`：A001、QA-E01 转到 `/order`，QA-C01 转到 `/canteen/menu`，没有报错。
+- 证据：`evidence/steps/r2-recheck.txt`、`evidence/steps/r2-run.txt`、`evidence/r2-root-path.txt`；`evidence/screens/r2-unauth-root-1440.png`、`r2-unauth-root-390.png`、`r2-loggedin-root-A001-1440.png`、`r2-loggedin-root-QA-C01-1440.png`、`r2-loggedin-root-QA-E01-1440.png`。
+
+第 1 轮记录（不达标，已由上面第 2 轮结论替代）：
 
 - 预期：没有登录时打开站点任何页面（含站点首页地址 `/`）都转到登录页（FR-001）。
 - 实际：`/order`、`/order?week=…`、`/my-orders`、`/password`、`/canteen/menu`、`/canteen/counts`、`/export`、`/admin/accounts`、`/admin/import` 都转到 `/login?next=…`，相关接口未登录都 401。**但打开站点首页地址 `/`（用户最常输入的地址）时，页面不转到登录页，而是直接显示一段 JSON：`{"error":{"code":"INVALID_BODY","message":"请求内容格式不对"}}`（HTTP 400）**；手机与桌面都一样，已登录时打开 `/` 也是同样的报错。用户从站点地址进入时看不到登录页，页面上出现报错信息。
@@ -293,7 +311,16 @@
 | LF-017 无权限页 | 达标 | 锁形图标、“你没有权限打开这个页面”“如需使用，请联系行政部。”、返回按钮（“回到订餐 / 回到菜单管理”） | `screens/perm-02-employee-forbidden-admin-import-1440.png`、`perm-03-employee-forbidden-390.png` |
 | LF-018 375 像素无横向滚动 | 达标 | 登录、订餐、我的订餐、密码各页 scrollWidth = 375 | `steps/mobile-375.txt`、`screens/mobile375-01-login.png`、`mobile375-06-myorders.png` |
 
-LF-002 不达标的复现：A001 登录，视口 390×844，打开 `/order` 或 `/my-orders`，看顶栏右侧当前用户文字。
+LF-002 不达标的复现（第 1 轮）：A001 登录，视口 390×844，打开 `/order` 或 `/my-orders`，看顶栏右侧当前用户文字。
+
+**LF-002 第 2 轮重验：达标（met）**
+
+- 预期（LF-002）：员工和行政管理员在手机宽度下，底部固定导航“订餐”“我的订餐”“密码”三项，当前项高亮；顶部显示系统名、当前用户“工号 姓名 · 部门”和“退出”。
+- 实际（390×844）：
+  - 行政管理员 A001：`/order`、`/my-orders`、`/password`、`/admin/accounts`、`/admin/import`、`/export` 六页顶栏第一行为“🍱 午餐预订”、完整的“A001 预置行政管理员 · 行政部”（未截断）、“退出”；第二行一行横排“账号管理 名单导入 月度导出”（不再竖排，顶栏高 72 像素）；底部固定“订餐 / 我的订餐 / 密码”，在订餐、我的订餐、密码页对应项蓝色高亮（`aria-current`），在账号管理等三页底部没有高亮项、顶部对应项高亮。页面 scrollWidth = 390，无横向滚动。顶部去掉与底部重复的三项、隐藏“行政管理”小字，是输入 `implementation` 中申报的偏离原型（理由：避免挤掉当前用户以满足 LF-002），不判不达标。
+  - 员工 QA-E01：`/order`、`/my-orders`、`/password` 顶栏“🍱 午餐预订”“QA-E01 核验员工 · 核验部”“退出”，底部三项当前项高亮，与第 1 轮一致。
+  - 对照：A001 在 1440 宽度顶栏仍为“午餐预订 行政管理 + 订餐、我的订餐、账号管理、名单导入、月度导出、修改密码 + 当前用户 + 退出”；食堂管理员 QA-C01 在 390 宽度同样两行、当前用户完整。
+- 证据：`evidence/steps/r2-recheck.txt`、`evidence/steps/r2-run.txt`；`evidence/screens/r2-lf002-A001-order-390.png`、`r2-lf002-A001-my-orders-390.png`、`r2-lf002-A001-password-390.png`、`r2-lf002-A001-admin-accounts-390.png`、`r2-lf002-A001-admin-import-390.png`、`r2-lf002-A001-export-390.png`、`r2-lf002-QA-E01-order-390.png`、`r2-lf002-QA-E01-my-orders-390.png`、`r2-lf002-QA-E01-password-390.png`、`r2-lf002-A001-admin-accounts-1440.png`、`r2-lf002-QA-C01-canteen-menu-390.png`。
 
 ## 未申报的自定事项
 
@@ -311,6 +338,10 @@ LF-002 不达标的复现：A001 登录，视口 390×844，打开 `/order` 或 
 - 输入 `implementation.smokeUpdates` 为空，没有要确认的更新或去掉的用例。
 
 ## 汇总
+
+第 2 轮（重验）：AC-114 达标、LF-002 达标；本轮没有新的不达标条目。合并第 1 轮沿用的结论后：意图 AC1～AC16 全部达标；规格新增 AC-101～AC-117 中 AC-116 无法验证（测试缺口），其余达标；观感检查点 LF-001～LF-018 全部达标。冒烟：与第 1 轮相同，本次端到端用例只有整套命令 `bash e2e/run.sh`，没有可单独运行的单条用例命令，不挑候选；`smokeUpdates` 为空。
+
+第 1 轮汇总（AC-114、LF-002 的结论已由第 2 轮替代）：
 
 - 意图 AC1～AC16：全部达标。
 - 规格新增 AC-101～AC-117：AC-114 不达标（站点首页地址 `/` 返回 JSON 报错，不转登录页）；AC-116 无法验证（测试缺口，需开发者测试证明）；其余 15 条达标。
