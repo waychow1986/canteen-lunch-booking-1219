@@ -1,0 +1,104 @@
+{
+ "weekStart": "2048-08-10",
+ "weekEnd": "2048-08-14",
+ "now": "2048-08-07T15:00:00+08:00",
+ "published": true,
+ "days": [
+  {
+   "date": "2048-08-10",
+   "weekday": 1,
+   "status": "published",
+   "deadline": "2048-08-10T09:30:00+08:00",
+   "deadlinePassed": false,
+   "a": {
+    "name": "三轮A一 宫保鸡丁饭",
+    "spicy": false
+   },
+   "b": {
+    "name": "三轮B一 水煮牛肉饭",
+    "spicy": true
+   },
+   "orderedCounts": {
+    "A": 0,
+    "B": 0
+   },
+   "withdrawnAt": null,
+   "voidedCount": null
+  },
+  {
+   "date": "2048-08-11",
+   "weekday": 2,
+   "status": "published",
+   "deadline": "2048-08-11T09:30:00+08:00",
+   "deadlinePassed": false,
+   "a": {
+    "name": "三轮A二 番茄炒蛋饭",
+    "spicy": false
+   },
+   "b": {
+    "name": "三轮B二 红烧肉饭",
+    "spicy": false
+   },
+   "orderedCounts": {
+    "A": 0,
+    "B": 0
+   },
+   "withdrawnAt": null,
+   "voidedCount": null
+  },
+  {
+   "date": "2048-08-12",
+   "weekday": 3,
+   "status": "published",
+   "deadline": "2048-08-12T09:30:00+08:00",
+   "deadlinePassed": false,
+   "a": {
+    "name": "三轮A三 麻婆豆腐饭",
+    "spicy": true
+   },
+   "b": {
+    "name": "三轮B三 清蒸鱼饭",
+    "spicy": false
+   },
+   "orderedCounts": {
+    "A": 0,
+    "B": 0
+   },
+   "withdrawnAt": null,
+   "voidedCount": null
+  },
+  {
+   "date": "2048-08-13",
+   "weekday": 4,
+   "status": "published",
+   "deadline": "2048-08-13T09:30:00+08:00",
+   "deadlinePassed": false,
+   "a": {
+    "name": "三轮A四 鱼香肉丝饭",
+    "spicy": false
+   },
+   "b": {
+    "name": "三轮B四 白切鸡饭",
+    "spicy": false
+   },
+   "orderedCounts": {
+    "A": 0,
+    "B": 0
+   },
+   "withdrawnAt": null,
+   "voidedCount": null
+  },
+  {
+   "date": "2048-08-14",
+   "weekday": 5,
+   "status": "closed",
+   "deadline": "2048-08-14T09:30:00+08:00",
+   "deadlinePassed": false,
+   "a": null,
+   "b": null,
+   "orderedCounts": null,
+   "withdrawnAt": null,
+   "voidedCount": null
+  }
+ ]
+}

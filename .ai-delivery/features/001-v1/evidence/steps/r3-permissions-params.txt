@@ -1,0 +1,105 @@
+# 第 3 轮 · 权限（AC13、AC16、AC-115）、月份参数（AC-107）、评审 3 未识别查询参数
+复现：另挑测试周 W2（见首行），QA-C01 在上周五 15:00 经接口放 5 天菜单；员工 Y=o2 订周一 B、周二 B；员工 X=o3 用接口与页面尝试带 Y 的账号参数查看/修改。员工 o2 打开管理页面并调用管理接口（各一次不带参数、一次加 foo=1）；A001 在订餐页为自己订 W2 周一 B；新建食堂管理员 c1 打开账号管理、名单导入并调用接口。导出接口逐个试不合要求的 month。最后对 14 个改过的接口各发一次带 ?foo=1 的请求并检查数据未变。口令替换为 ***。
+
+# W2 = 2079-09-04 上周五 15:00 放 5 天菜单 -> 200 saved 5
+Y=o2 订 W2 周一 B、周二 B -> 200
+AC-115 初始 X=o3: ,,,,  Y=o2: B,B,,,
+AC-115 X GET /api/orders/week?…&accountId=<Y> -> 400 application/json {"error":{"code":"INVALID_PARAMETER","message":"查询参数 accountId 是不认识的参数","param":"accountId","reason":"UNKNOWN_PARAMETER"}}
+AC-115 X GET /api/orders/week?…&loginId=<Y> -> 400 application/json {"error":{"code":"INVALID_PARAMETER","message":"查询参数 loginId 是不认识的参数","param":"loginId","reason":"UNKNOWN_PARAMETER"}}
+AC-115 X GET /api/orders/week?…&userId=<Y> -> 400 application/json {"error":{"code":"INVALID_PARAMETER","message":"查询参数 userId 是不认识的参数","param":"userId","reason":"UNKNOWN_PARAMETER"}}
+AC-115 X PUT /api/orders/week?accountId=<Y> 订周一 A -> 400 application/json {"error":{"code":"INVALID_PARAMETER","message":"查询参数 accountId 是不认识的参数","param":"accountId","reason":"UNKNOWN_PARAMETER"}}
+  之后 X: ,,,,  Y: B,B,,,
+AC-115 X PUT 请求体带 accountId/loginId=<Y> 订周一 A -> 200 application/json {"saved":["2079-09-04"],"rejected":[],"summary":{"A":1,"B":0,"NONE":0,"unselected":["2079-09-05","2079-09-06","2079-09-07","2079-09-08"]},"week":{"weekStart":"2
+  之后 X: A,,,,  Y: B,B,,,
+AC-115 X GET /api/orders/<Y.id> -> 404 application/json {"error":{"code":"NOT_FOUND","message":"找不到要访问的内容"}}
+AC-115 X GET /api/accounts/<Y.id> -> 404 application/json {"error":{"code":"NOT_FOUND","message":"找不到要访问的内容"}}
+AC-115 X 自己的周数据中含 Y 的工号/姓名? false false
+AC-115 页面 /my-orders?accountId=<Y.id> -> 顶栏 🍱 午餐预订 qa9r3-2z228-o3 三轮o3 · QA9R3订2z228退出 | 正文 我的订餐 | 本周 8/28–9/1 | 本周菜单还没放出。 | 下周 9/4–9/8 | 去改订 › | 9月4日 | 周一 | A | 套餐 A | 三轮权限A0 | 9月5日 | 周二 | 还没选 （不选按不吃处理） | 9月6日 | 周三 | 还没选 （不选按不吃处理） | 9月7日 | 周四 | 还没选 （不选按不吃处理） | 9月8日 | 周五 | 还没选 （不选按不吃处理） | 只显
+AC-115 页面 /order?week=2079-09-04&accountId=<Y.id> -> 顶栏 🍱 午餐预订 qa9r3-2z228-o3 三轮o3 · QA9R3订2z228退出 | 正文 订餐 | 每天 9:30 截止 | 本周 8/28–9/1 | 下周 9/4–9/8 | 10/10–10/14 | 每天选 A、B 或不吃，选好后点底部“保存”。没选的日子按不吃处理。 | 9 月 4 日 周一 | 截止 9/4 9:30 | A三轮权限A0 | B三轮权限B0 | 不吃 | 9 月 5 日 周二 | 截止 9/5 9:30 | A三轮权限A1 | B三轮权限B1 | 不吃 | 
+截图 r3-perm-01-x-order-with-param-390.png
+截图 r3-perm-02-x-myorders-with-param-390.png
+AC13 员工主导航: 订餐 我的订餐 修改密码
+AC13 打开 /canteen/menu -> 🔒 | 你没有权限打开这个页面 | 如需使用，请联系行政部。 | 回到订餐 | 请求的接口 ["/api/me"]
+AC13 打开 /canteen/counts -> 🔒 | 你没有权限打开这个页面 | 如需使用，请联系行政部。 | 回到订餐 | 请求的接口 ["/api/me"]
+AC13 打开 /export -> 🔒 | 你没有权限打开这个页面 | 如需使用，请联系行政部。 | 回到订餐 | 请求的接口 ["/api/me"]
+AC13 打开 /admin/accounts -> 🔒 | 你没有权限打开这个页面 | 如需使用，请联系行政部。 | 回到订餐 | 请求的接口 ["/api/me"]
+AC13 打开 /admin/import -> 🔒 | 你没有权限打开这个页面 | 如需使用，请联系行政部。 | 回到订餐 | 请求的接口 ["/api/me"]
+截图 r3-perm-03-employee-forbidden-import-1440.png
+截图 r3-perm-04-employee-forbidden-counts-390.png
+AC13 员工 GET /api/menus/week?start=2079-09-04 -> 403 application/json {"error":{"code":"FORBIDDEN","message":"你没有权限打开这个页面"}} || 加 foo=1 -> 403 application/json {"error":{"code":"FORBIDDEN","message":"你没有权限打开这个页面"}}
+AC13 员工 POST /api/menus/week/preview -> 403 application/json {"error":{"code":"FORBIDDEN","message":"你没有权限打开这个页面"}} || 加 foo=1 -> 403 application/json {"error":{"code":"FORBIDDEN","message":"你没有权限打开这个页面"}}
+AC13 员工 PUT /api/menus/week -> 403 application/json {"error":{"code":"FORBIDDEN","message":"你没有权限打开这个页面"}} || 加 foo=1 -> 403 application/json {"error":{"code":"FORBIDDEN","message":"你没有权限打开这个页面"}}
+AC13 员工 POST /api/menus/2079-09-08/withdraw -> 403 application/json {"error":{"code":"FORBIDDEN","message":"你没有权限打开这个页面"}} || 加 foo=1 -> 403 application/json {"error":{"code":"FORBIDDEN","message":"你没有权限打开这个页面"}}
+AC13 员工 GET /api/counts?date=2079-09-04 -> 403 application/json {"error":{"code":"FORBIDDEN","message":"你没有权限打开这个页面"}} || 加 foo=1 -> 403 application/json {"error":{"code":"FORBIDDEN","message":"你没有权限打开这个页面"}}
+AC13 员工 GET /api/exports/months -> 403 application/json {"error":{"code":"FORBIDDEN","message":"你没有权限打开这个页面"}} || 加 foo=1 -> 403 application/json {"error":{"code":"FORBIDDEN","message":"你没有权限打开这个页面"}}
+AC13 员工 GET /api/exports/monthly/summary?month=2048-08 -> 403 application/json {"error":{"code":"FORBIDDEN","message":"你没有权限打开这个页面"}} || 加 foo=1 -> 403 application/json {"error":{"code":"FORBIDDEN","message":"你没有权限打开这个页面"}}
+AC13 员工 GET /api/exports/monthly?month=2048-08 -> 403 application/json {"error":{"code":"FORBIDDEN","message":"你没有权限打开这个页面"}} || 加 foo=1 -> 403 application/json {"error":{"code":"FORBIDDEN","message":"你没有权限打开这个页面"}}
+AC13 员工 GET /api/accounts -> 403 application/json {"error":{"code":"FORBIDDEN","message":"你没有权限打开这个页面"}} || 加 foo=1 -> 403 application/json {"error":{"code":"FORBIDDEN","message":"你没有权限打开这个页面"}}
+AC13 员工 GET /api/departments -> 403 application/json {"error":{"code":"FORBIDDEN","message":"你没有权限打开这个页面"}} || 加 foo=1 -> 403 application/json {"error":{"code":"FORBIDDEN","message":"你没有权限打开这个页面"}}
+AC13 员工 POST /api/accounts -> 403 application/json {"error":{"code":"FORBIDDEN","message":"你没有权限打开这个页面"}} || 加 foo=1 -> 403 application/json {"error":{"code":"FORBIDDEN","message":"你没有权限打开这个页面"}}
+AC13 员工 PATCH /api/accounts/293 -> 403 application/json {"error":{"code":"FORBIDDEN","message":"你没有权限打开这个页面"}} || 加 foo=1 -> 403 application/json {"error":{"code":"FORBIDDEN","message":"你没有权限打开这个页面"}}
+AC13 员工 GET /api/accounts/294/pending-orders -> 403 application/json {"error":{"code":"FORBIDDEN","message":"你没有权限打开这个页面"}} || 加 foo=1 -> 403 application/json {"error":{"code":"FORBIDDEN","message":"你没有权限打开这个页面"}}
+AC13 员工 POST /api/accounts/294/disable -> 403 application/json {"error":{"code":"FORBIDDEN","message":"你没有权限打开这个页面"}} || 加 foo=1 -> 403 application/json {"error":{"code":"FORBIDDEN","message":"你没有权限打开这个页面"}}
+AC13 员工 POST /api/accounts/295/enable -> 403 application/json {"error":{"code":"FORBIDDEN","message":"你没有权限打开这个页面"}} || 加 foo=1 -> 403 application/json {"error":{"code":"FORBIDDEN","message":"你没有权限打开这个页面"}}
+AC13 员工 POST /api/accounts/294/reset-password -> 403 application/json {"error":{"code":"FORBIDDEN","message":"你没有权限打开这个页面"}} || 加 foo=1 -> 403 application/json {"error":{"code":"FORBIDDEN","message":"你没有权限打开这个页面"}}
+AC13 员工 GET /api/imports/template -> 403 application/json {"error":{"code":"FORBIDDEN","message":"你没有权限打开这个页面"}} || 加 foo=1 -> 403 application/json {"error":{"code":"FORBIDDEN","message":"你没有权限打开这个页面"}}
+AC13 之后员工 o2 角色 employee
+AC13 hack 账号数 0
+AC13 A001 保存提示 已保存下周的选择：A 0 天、B 1 天、不吃 0 天；9/5、9/6、9/7、9/8 还没选（不选按不吃处理）。每天 9:30 前都可以再改。
+AC13 A001 我的订餐 我的订餐 | 本周 8/28–9/1 | 本周菜单还没放出。 | 下周 9/4–9/8 | 去改订 › | 9月4日 | 周一 | B | 套餐 B | 三轮权限B0 | 9月5日 | 周二 | 还没选 （不选按不吃处理） | 9月6日 | 周三 | 还没选 （不选按不吃处理） | 9月7日 | 周四 | 还没选 （不选按不吃处理） | 9月8日 | 周五 | 还没选 （不选按不吃处理） | 只显示本周和下周。
+截图 r3-perm-05-admin-myorders-390.png
+AC16 食堂主导航: 菜单管理 份数统计 月度导出 修改密码
+AC16 打开 /admin/accounts -> 🔒 | 你没有权限打开这个页面 | 如需使用，请联系行政部。 | 回到菜单管理
+AC16 打开 /admin/import -> 🔒 | 你没有权限打开这个页面 | 如需使用，请联系行政部。 | 回到菜单管理
+截图 r3-perm-06-canteen-forbidden-import-1440.png
+截图 r3-perm-07-canteen-forbidden-accounts-1440.png
+AC16 食堂 GET /api/accounts -> 403 application/json {"error":{"code":"FORBIDDEN","message":"你没有权限打开这个页面"}}
+AC16 食堂 GET /api/departments -> 403 application/json {"error":{"code":"FORBIDDEN","message":"你没有权限打开这个页面"}}
+AC16 食堂 POST /api/accounts -> 403 application/json {"error":{"code":"FORBIDDEN","message":"你没有权限打开这个页面"}}
+AC16 食堂 PATCH /api/accounts/293 -> 403 application/json {"error":{"code":"FORBIDDEN","message":"你没有权限打开这个页面"}}
+AC16 食堂 GET /api/accounts/294/pending-orders -> 403 application/json {"error":{"code":"FORBIDDEN","message":"你没有权限打开这个页面"}}
+AC16 食堂 POST /api/accounts/294/disable -> 403 application/json {"error":{"code":"FORBIDDEN","message":"你没有权限打开这个页面"}}
+AC16 食堂 POST /api/accounts/295/enable -> 403 application/json {"error":{"code":"FORBIDDEN","message":"你没有权限打开这个页面"}}
+AC16 食堂 POST /api/accounts/294/reset-password -> 403 application/json {"error":{"code":"FORBIDDEN","message":"你没有权限打开这个页面"}}
+AC16 食堂 GET /api/imports/template -> 403 application/json {"error":{"code":"FORBIDDEN","message":"你没有权限打开这个页面"}}
+AC16 食堂 POST /api/imports -> 403 application/json {"error":{"code":"FORBIDDEN","message":"你没有权限打开这个页面"}}
+AC16 食堂（新建的 c1） GET /api/menus/week -> 200
+AC16 食堂（新建的 c1） GET /api/counts -> 400
+AC16 食堂（新建的 c1） GET /api/exports/months -> 200
+
+AC-107 /api/exports/monthly/summary ?month=2099-12 -> 400 {"error":{"code":"INVALID_PARAMETER","message":"只能选择系统开始使用的月份到本月之间的月份","param":"month","reason":"OUT_OF_RANGE"}}
+AC-107 /api/exports/monthly ?month=2099-12 -> 400 {"error":{"code":"INVALID_PARAMETER","message":"只能选择系统开始使用的月份到本月之间的月份","param":"month","reason":"OUT_OF_RANGE"}}
+AC-107 /api/exports/monthly/summary ?month=2020-01 -> 400 {"error":{"code":"INVALID_PARAMETER","message":"只能选择系统开始使用的月份到本月之间的月份","param":"month","reason":"OUT_OF_RANGE"}}
+AC-107 /api/exports/monthly ?month=2020-01 -> 400 {"error":{"code":"INVALID_PARAMETER","message":"只能选择系统开始使用的月份到本月之间的月份","param":"month","reason":"OUT_OF_RANGE"}}
+AC-107 /api/exports/monthly/summary ?month=2048-8 -> 400 {"error":{"code":"INVALID_PARAMETER","message":"月份格式不对","param":"month","reason":"INVALID_FORMAT"}}
+AC-107 /api/exports/monthly ?month=2048-8 -> 400 {"error":{"code":"INVALID_PARAMETER","message":"月份格式不对","param":"month","reason":"INVALID_FORMAT"}}
+AC-107 /api/exports/monthly/summary ?month=abc -> 400 {"error":{"code":"INVALID_PARAMETER","message":"月份格式不对","param":"month","reason":"INVALID_FORMAT"}}
+AC-107 /api/exports/monthly ?month=abc -> 400 {"error":{"code":"INVALID_PARAMETER","message":"月份格式不对","param":"month","reason":"INVALID_FORMAT"}}
+AC-107 /api/exports/monthly/summary ?month=2048-13 -> 400 {"error":{"code":"INVALID_PARAMETER","message":"月份格式不对","param":"month","reason":"INVALID_FORMAT"}}
+AC-107 /api/exports/monthly ?month=2048-13 -> 400 {"error":{"code":"INVALID_PARAMETER","message":"月份格式不对","param":"month","reason":"INVALID_FORMAT"}}
+AC-107 /api/exports/monthly/summary ?month= -> 400 {"error":{"code":"INVALID_PARAMETER","message":"查询参数 month 为空","param":"month","reason":"EMPTY"}}
+AC-107 /api/exports/monthly ?month= -> 400 {"error":{"code":"INVALID_PARAMETER","message":"查询参数 month 为空","param":"month","reason":"EMPTY"}}
+AC-107 /api/exports/monthly/summary ? -> 400 {"error":{"code":"INVALID_PARAMETER","message":"查询参数 month 缺少","param":"month","reason":"MISSING"}}
+AC-107 /api/exports/monthly ? -> 400 {"error":{"code":"INVALID_PARAMETER","message":"查询参数 month 缺少","param":"month","reason":"MISSING"}}
+AC-107 /api/exports/monthly/summary ?month=2048-08&month=2048-07 -> 400 {"error":{"code":"INVALID_PARAMETER","message":"查询参数 month 出现了不止一次","param":"month","reason":"DUPLICATE"}}
+AC-107 /api/exports/monthly ?month=2048-08&month=2048-07 -> 400 {"error":{"code":"INVALID_PARAMETER","message":"查询参数 month 出现了不止一次","param":"month","reason":"DUPLICATE"}}
+AC-107 /api/exports/monthly/summary ?month=2048-08&foo=1 -> 400 {"error":{"code":"INVALID_PARAMETER","message":"查询参数 foo 是不认识的参数","param":"foo","reason":"UNKNOWN_PARAMETER"}}
+AC-107 /api/exports/monthly ?month=2048-08&foo=1 -> 400 {"error":{"code":"INVALID_PARAMETER","message":"查询参数 foo 是不认识的参数","param":"foo","reason":"UNKNOWN_PARAMETER"}}
+AC-107 页面月份选项前 3 个 ["2048 年 9 月（本月）","2048 年 8 月","2048 年 7 月"] 共 262 个；当前选中 2048 年 8 月 | 含 2099? false | 含 2048 年 10 月? false
+截图 r3-export-02-month-param-future-1440.png
+参数 POST /api/auth/login?foo=1（正确密码）-> 400 {"error":{"code":"INVALID_PARAMETER","message":"查询参数 foo 是不认识的参数","param":"foo","reason":"UNKNOWN_PARAMETER"}} | 拿到会话 Cookie? false
+参数 GET /api/me?foo=1 -> 400 {"error":{"code":"INVALID_PARAMETER","message":"查询参数 foo 是不认识的参数","param":"foo","reason":"UNKNOWN_PARAMETER"}}
+参数 POST /api/auth/logout?foo=1 -> 400 {"error":{"code":"INVALID_PARAMETER","message":"查询参数 foo 是不认识的参数","param":"foo","reason":"UNKNOWN_PARAMETER"}} | 之后 GET /api/me 200
+参数 PUT /api/me/password?foo=1 -> 400 {"error":{"code":"INVALID_PARAMETER","message":"查询参数 foo 是不认识的参数","param":"foo","reason":"UNKNOWN_PARAMETER"}} | 之后旧密码登录 200 新密码登录 401
+参数 POST /api/menus/week/preview?foo=1 -> 400 {"error":{"code":"INVALID_PARAMETER","message":"查询参数 foo 是不认识的参数","param":"foo","reason":"UNKNOWN_PARAMETER"}}
+参数 PUT /api/menus/week?foo=1 -> 400 {"error":{"code":"INVALID_PARAMETER","message":"查询参数 foo 是不认识的参数","param":"foo","reason":"UNKNOWN_PARAMETER"}}
+参数 POST /api/menus/{周四}/withdraw?foo=1 -> 400 {"error":{"code":"INVALID_PARAMETER","message":"查询参数 foo 是不认识的参数","param":"foo","reason":"UNKNOWN_PARAMETER"}}
+  菜单前后一致? true [["published","三轮权限A0"],["published","三轮权限A1"],["published","三轮权限A2"],["published","三轮权限A3"],["published","三轮权限A4"]]
+参数 PUT /api/orders/week?foo=1 -> 400 {"error":{"code":"INVALID_PARAMETER","message":"查询参数 foo 是不认识的参数","param":"foo","reason":"UNKNOWN_PARAMETER"}} | 订单前后 ["A",null,null,null,null] ["A",null,null,null,null]
+参数 POST /api/accounts?foo=1 -> 400 {"error":{"code":"INVALID_PARAMETER","message":"查询参数 foo 是不认识的参数","param":"foo","reason":"UNKNOWN_PARAMETER"}} | 建出账号数 0
+参数 PATCH /api/accounts/{o1}?foo=1 -> 400 {"error":{"code":"INVALID_PARAMETER","message":"查询参数 foo 是不认识的参数","param":"foo","reason":"UNKNOWN_PARAMETER"}} | o1 姓名 三轮o1
+参数 POST disable?foo=1 -> 400 {"error":{"code":"INVALID_PARAMETER","message":"查询参数 foo 是不认识的参数","param":"foo","reason":"UNKNOWN_PARAMETER"}} | o1 状态 active
+参数 POST enable?foo=1（d1 已停用）-> 400 {"error":{"code":"INVALID_PARAMETER","message":"查询参数 foo 是不认识的参数","param":"foo","reason":"UNKNOWN_PARAMETER"}} | d1 状态 disabled
+参数 POST reset-password?foo=1 -> 400 {"error":{"code":"INVALID_PARAMETER","message":"查询参数 foo 是不认识的参数","param":"foo","reason":"UNKNOWN_PARAMETER"}} | o1 原密码仍能登录 200
+参数 POST /api/imports?foo=1 -> 400 {"error":{"code":"INVALID_PARAMETER","message":"查询参数 foo 是不认识的参数","param":"foo","reason":"UNKNOWN_PARAMETER"}} | 建出账号数 0
+AC16 新建食堂 c1 看 W2 周一份数 -> 200 total 3

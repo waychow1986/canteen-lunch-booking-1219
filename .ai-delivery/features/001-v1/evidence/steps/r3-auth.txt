@@ -1,0 +1,73 @@
+# 第 3 轮 · 登录、锁定、改密、重置（AC-101、AC9、AC12、AC-102、AC-103）
+复现：A001 经接口 POST /api/accounts 建员工账号并完成首次改密；登录接口带测试时钟头 X-Test-Token/X-Test-Now（计划 7.3），同一时刻 2063-04-11 10:00:00 先顺序输错 5 次，再用正确密码；并发：同一时刻用 Promise.all 同时发 N 个不同的错密码登录请求，再在 10:00:01 用正确密码登录。界面部分：Playwright Chromium，1440 与 390 视口，A001 在账号管理新建、重置；口令一律替换为 ***。
+
+## 接口：顺序与并发输错
+# 运行号 qa9r3-2z228 2026-12-19T07:13:27.345Z
+A001 登录 200
+顺序 第1次错密码 @10:00:00 -> 401 INVALID_CREDENTIALS
+顺序 第2次错密码 @10:00:00 -> 401 INVALID_CREDENTIALS
+顺序 第3次错密码 @10:00:00 -> 401 INVALID_CREDENTIALS
+顺序 第4次错密码 @10:00:00 -> 401 INVALID_CREDENTIALS
+顺序 第5次错密码 @10:00:00 -> 401 INVALID_CREDENTIALS
+第6次正确密码 @10:00:00 -> 423 ACCOUNT_LOCKED 连续输错 5 次，账号已锁定，请 15 分钟后再试，或联系行政部重置密码。 {"lockedUntil":"2063-04-11T10:15:00+08:00"}
+正确密码 @10:14:59 -> 423 ACCOUNT_LOCKED
+正确密码 @10:15:00 -> 200 qa9r3-2z228-l1
+并发 5 个错密码（qa9r3-2z228-c5a，同一时刻 10:00:00）各响应计数 {"401/INVALID_CREDENTIALS":5} -> 之后 10:00:01 正确密码 423 ACCOUNT_LOCKED
+并发 5 个错密码（qa9r3-2z228-c5b，同一时刻 10:00:00）各响应计数 {"401/INVALID_CREDENTIALS":5} -> 之后 10:00:01 正确密码 423 ACCOUNT_LOCKED
+并发 5 个错密码（qa9r3-2z228-c5c，同一时刻 10:00:00）各响应计数 {"401/INVALID_CREDENTIALS":5} -> 之后 10:00:01 正确密码 423 ACCOUNT_LOCKED
+并发 4 个错密码（qa9r3-2z228-c4a，同一时刻 10:00:00）各响应计数 {"401/INVALID_CREDENTIALS":4} -> 之后 10:00:01 正确密码 200 登录成功
+并发 4 个错密码（qa9r3-2z228-c4b，同一时刻 10:00:00）各响应计数 {"401/INVALID_CREDENTIALS":4} -> 之后 10:00:01 正确密码 200 登录成功
+并发 20 个错密码（qa9r3-2z228-c20a，同一时刻 10:00:00）各响应计数 {"401/INVALID_CREDENTIALS":18,"423/ACCOUNT_LOCKED":2} -> 之后 10:00:01 正确密码 423 ACCOUNT_LOCKED
+并发 20 个错密码（qa9r3-2z228-c20b，同一时刻 10:00:00）各响应计数 {"401/INVALID_CREDENTIALS":17,"423/ACCOUNT_LOCKED":3} -> 之后 10:00:01 正确密码 423 ACCOUNT_LOCKED
+并发 6 个错密码（qa9r3-2z228-c6a，同一时刻 10:00:00）各响应计数 {"401/INVALID_CREDENTIALS":6} -> 之后 10:00:01 正确密码 423 ACCOUNT_LOCKED
+并发汇总（正确密码登录的状态码） {"c5a":423,"c5b":423,"c5c":423,"c4a":200,"c4b":200,"c20a":423,"c20b":423,"c6a":423}
+lr 锁定后正确密码 423 ACCOUNT_LOCKED
+A001 重置 lr -> 200 返回临时密码长度 10
+lr 临时密码 @10:00:01（仍在原锁定 15 分钟内）-> 200 mustChangePassword= true
+lr 旧密码 -> 401 INVALID_CREDENTIALS
+
+## 界面
+锁定账号正确密码 界面 URL https://cand-9da95ba95f35.eastus2.cloudapp.azure.com/login 提示 连续输错 5 次，账号已锁定，请 15 分钟后再试，或联系行政部重置密码。
+截图 r3-lock-01-locked-correct-password-1440.png
+A001 登录后 URL https://cand-9da95ba95f35.eastus2.cloudapp.azure.com/order
+新建 qa9r3-2z228-e1 员工 对话框: ✅ 已建好账号 qa9r3-2z228-e1 三轮员工甲 | 登录名：qa9r3-2z228-e1　初始密码： | *** | 密码只显示这一次，请转告本人。对方首次登录后须自己设置新密码。 | 复制 | 完成
+截图 r3-auth-01-create-employee-dialog-1440.png
+新建 qa9r3-2z228-c1 食堂管理员 对话框: ✅ 已建好账号 qa9r3-2z228-c1 三轮食堂乙 | 登录名：qa9r3-2z228-c1　初始密码： | *** | 密码只显示这一次，请转告本人。对方首次登录后须自己设置新密码。 | 复制 | 完成
+截图 r3-auth-02-create-canteen-dialog-1440.png
+e1 临时密码登录后 URL https://cand-9da95ba95f35.eastus2.cloudapp.azure.com/password 标题 请先设置新密码 当前密码框数 0
+截图 r3-auth-03-first-login-must-change-390.png
+改密前打开 /order -> https://cand-9da95ba95f35.eastus2.cloudapp.azure.com/password
+改密前打开 /my-orders -> https://cand-9da95ba95f35.eastus2.cloudapp.azure.com/password
+改密前打开 /admin/accounts -> https://cand-9da95ba95f35.eastus2.cloudapp.azure.com/password
+AC-103 abc12 -> URL https://cand-9da95ba95f35.eastus2.cloudapp.azure.com/password | 页面: 请先设置新密码 | 你正在使用行政部给的临时密码登录。设置新密码后才能继续使用。 | 新密码 | 至少 8 位，且同时包含字母和数字。 | 再次输入新密码 | 密码至少 8 位，同时包含字母和数字。 | 保存新密码
+AC-103 abcdefgh -> URL https://cand-9da95ba95f35.eastus2.cloudapp.azure.com/password | 页面: 请先设置新密码 | 你正在使用行政部给的临时密码登录。设置新密码后才能继续使用。 | 新密码 | 至少 8 位，且同时包含字母和数字。 | 再次输入新密码 | 密码至少 8 位，同时包含字母和数字。 | 保存新密码
+AC-103 12345678 -> URL https://cand-9da95ba95f35.eastus2.cloudapp.azure.com/password | 页面: 请先设置新密码 | 你正在使用行政部给的临时密码登录。设置新密码后才能继续使用。 | 新密码 | 至少 8 位，且同时包含字母和数字。 | 再次输入新密码 | 密码至少 8 位，同时包含字母和数字。 | 保存新密码
+截图 r3-auth-04-pw-12345678-390.png
+AC-103 两次不一致 -> https://cand-9da95ba95f35.eastus2.cloudapp.azure.com/password 请先设置新密码 | 你正在使用行政部给的临时密码登录。设置新密码后才能继续使用。 | 新密码 | 再次输入新密码 | 两次输入的新密码不一致。 | 密码至少 8 位，同时包含字母和数字。 | 保存新密码
+截图 r3-auth-05-pw-mismatch-390.png
+合规新密码 -> URL https://cand-9da95ba95f35.eastus2.cloudapp.azure.com/order
+截图 r3-auth-06-after-set-order-390.png
+c1 临时密码登录后 URL https://cand-9da95ba95f35.eastus2.cloudapp.azure.com/password
+c1 设置新密码后 URL https://cand-9da95ba95f35.eastus2.cloudapp.azure.com/canteen/menu
+截图 r3-auth-07-canteen-after-first-login-1440.png
+错密码 URL https://cand-9da95ba95f35.eastus2.cloudapp.azure.com/login 提示 账号或密码不正确，请重新输入。
+截图 r3-auth-08-wrong-password-1440.png
+无账号 URL https://cand-9da95ba95f35.eastus2.cloudapp.azure.com/login 提示 账号或密码不正确，请重新输入。
+截图 r3-auth-09-no-account-1440.png
+当前密码错 -> 修改密码 | 当前密码 | 当前密码不对。 | 新密码 | 再次输入新密码 | 密码至少 8 位，同时包含字母和数字。 | 保存新密码
+截图 r3-auth-10-change-pw-current-wrong-390.png
+当前密码对 -> 修改密码 | 密码已修改。下次登录请使用新密码。 | 返回
+截图 r3-auth-11-change-pw-ok-390.png
+接口 旧密码登录 401 INVALID_CREDENTIALS
+接口 新密码登录 200
+界面 旧密码 URL https://cand-9da95ba95f35.eastus2.cloudapp.azure.com/login 账号或密码不正确，请重新输入。
+界面 新密码 URL https://cand-9da95ba95f35.eastus2.cloudapp.azure.com/order
+重置确认框: 为 qa9r3-2z228-e1 三轮员工甲 重置密码？ | 重置后旧密码立即失效，系统生成新的临时密码，只显示一次。对方用它登录后须先设置新密码。 | 取消 | 重置密码
+截图 r3-auth-12-reset-confirm-1440.png
+重置结果框: 已为 qa9r3-2z228-e1 三轮员工甲 重置密码 | 登录名：qa9r3-2z228-e1　新的临时密码： | *** | 密码只显示这一次，请转告本人。对方用它登录后须先设置新密码。 | 复制 | 完成
+截图 r3-auth-13-reset-done-1440.png
+重置后 接口 旧密码 401 INVALID_CREDENTIALS
+e1 原会话 GET /api/me -> 401
+临时密码登录 URL https://cand-9da95ba95f35.eastus2.cloudapp.azure.com/password 标题 请先设置新密码
+截图 r3-auth-14-after-reset-must-change-390.png
+设置后 URL https://cand-9da95ba95f35.eastus2.cloudapp.azure.com/order
