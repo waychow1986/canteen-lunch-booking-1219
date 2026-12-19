@@ -81,3 +81,37 @@ describe('权限矩阵（AC13、AC16、FR-003、SEC-002）', () => {
     expect((await call(env, 'GET', '/api/orders/weeks', { cookie: u.cookie })).statusCode).toBe(403);
   });
 });
+
+// 计划 4.1：未识别的查询参数名，本服务所有接口一律 400 INVALID_PARAMETER（reason = UNKNOWN_PARAMETER），不静默忽略（ai-review）
+describe('所有接口拒绝未识别的查询参数（计划 4.1、组织约定）', () => {
+  const EXTRA: { method: string; url: string; body?: unknown; allowed: (R | 'none')[] }[] = [
+    { method: 'POST', url: '/api/auth/login', body: { loginId: 'A001', password: 'x' }, allowed: ['none'] },
+    { method: 'POST', url: '/api/auth/logout', allowed: ['admin'] },
+    { method: 'GET', url: '/api/me', allowed: ['admin'] },
+    { method: 'PUT', url: '/api/me/password', body: {}, allowed: ['admin'] },
+    { method: 'POST', url: '/api/imports', body: {}, allowed: ['admin'] },
+  ];
+  for (const ep of [...ENDPOINTS, ...EXTRA]) {
+    it(`${ep.method} ${ep.url} 带未识别参数 → 400 并指明参数名`, async () => {
+      const role = ep.allowed[0];
+      const base = ep.url.replace('OTHER', String(otherId));
+      const url = base + (base.includes('?') ? '&' : '?') + 'zz=1';
+      const r = await call(env, ep.method, url, { cookie: role === 'none' ? undefined : cookies[role], body: ep.body, now: '2032-03-01T07:00:00+08:00' });
+      expect(r.statusCode, r.body).toBe(400);
+      expect(r.json().error).toMatchObject({ code: 'INVALID_PARAMETER', param: 'zz', reason: 'UNKNOWN_PARAMETER' });
+      expect(r.body).not.toContain('=1');
+    });
+  }
+
+  it('PUT /api/orders/week?accountId=… 400，订单不保存', async () => {
+    const m = randomMonday();
+    const cook = await makeUser(env, 'canteen', null);
+    await call(env, 'PUT', '/api/menus/week', { cookie: cook.cookie, now: at(m, '06:00'), body: { weekStart: m, days: [dayMenu(m, 'a', 'b')] } });
+    const x = await makeUser(env);
+    const w = await call(env, 'PUT', `/api/orders/week?accountId=${otherId}`, { cookie: x.cookie, now: at(m, '07:00'), body: { weekStart: m, choices: [{ date: m, choice: 'A' }] } });
+    expect(w.statusCode).toBe(400);
+    expect(w.json().error).toMatchObject({ param: 'accountId', reason: 'UNKNOWN_PARAMETER' });
+    const v = (await call(env, 'GET', `/api/orders/week?start=${m}`, { cookie: x.cookie, now: at(m, '07:01') })).json();
+    expect(v.days[0].myChoice).not.toBe('A');
+  });
+});

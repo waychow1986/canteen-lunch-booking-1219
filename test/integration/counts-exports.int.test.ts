@@ -131,6 +131,27 @@ describe('月度导出（AC8、AC10、AC-105～AC-107、HT-0001）', () => {
     expect(rows.find((x) => x[0] === u.loginId)?.[3]).toBe(1);
   });
 
+  it('9:30 前撤掉有人订的日子且不重新放出：截止后份数为 0，当月导出次数不含这一天（AC15）', async () => {
+    // 2031-08：周一 8/4
+    const mon = '2031-08-04';
+    const tue = plusDays(mon, 1);
+    await call(env, 'PUT', '/api/menus/week', { cookie: cook.cookie, now: at(plusDays(mon, -3), '12:00'), body: { weekStart: mon, days: [dayMenu(mon, 'a', 'b'), dayMenu(tue, 'c', 'd')] } });
+    const dept = 'WD-' + uid();
+    const u1 = await makeUser(env, 'employee', dept);
+    const u2 = await makeUser(env, 'admin', dept);
+    await order(u1.cookie, mon, at(plusDays(mon, -1), '12:00'), [{ date: mon, choice: 'A' }, { date: tue, choice: 'A' }]);
+    await order(u2.cookie, mon, at(plusDays(mon, -1), '12:00'), [{ date: tue, choice: 'B' }]);
+    const wd = await call(env, 'POST', `/api/menus/${tue}/withdraw`, { cookie: cook.cookie, now: at(tue, '08:00') });
+    expect(wd.statusCode).toBe(200);
+    const c = (await call(env, 'GET', `/api/counts?date=${tue}`, { cookie: cook.cookie, now: at(tue, '09:31') })).json();
+    expect(c).toMatchObject({ deadlinePassed: true, total: 0 });
+    expect((c.departments ?? []).reduce((s: number, d: { A: number; B: number }) => s + d.A + d.B, 0)).toBe(0);
+    const now = '2031-09-01T12:00:00+08:00';
+    const rows = await readXlsx((await call(env, 'GET', '/api/exports/monthly?month=2031-08', { cookie: env.adminCookie, now })).rawPayload);
+    expect(rows.find((x) => x[0] === u1.loginId)?.[3]).toBe(1);
+    expect(rows.find((x) => x[0] === u2.loginId)?.[3]).toBe(0);
+  });
+
   it('月份不合要求 400 并指明 month，不生成文件（AC-107）', async () => {
     const now = '2031-06-03T12:00:00+08:00';
     for (const [qs, reason] of [['month=2031-07', 'OUT_OF_RANGE'], ['month=2025-12', 'OUT_OF_RANGE'], ['month=2031-6', 'INVALID_FORMAT'], ['', 'MISSING'], ['month=', 'EMPTY']]) {

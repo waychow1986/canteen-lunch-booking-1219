@@ -1,5 +1,6 @@
 import type { FastifyInstance, FastifyRequest } from 'fastify';
 import { ApiError } from '../lib/errors.js';
+import { parseQuery } from '../lib/query.js';
 import { checkPasswordPolicy, getDummyHash, hashPassword, verifyPassword } from '../lib/password.js';
 import { addDays, beijingToday, toBeijingIso, weekStartOf } from '../lib/time.js';
 import type { AccountRow } from '../lib/types.js';
@@ -29,10 +30,17 @@ export function meOf(a: AccountRow, now: Date) {
 
 const INVALID = () => new ApiError(401, { code: 'INVALID_CREDENTIALS', message: '账号或密码不正确，请重新输入。' });
 
+const LOCKED = (until: Date) => new ApiError(423, {
+  code: 'ACCOUNT_LOCKED',
+  message: '连续输错 5 次，账号已锁定，请 15 分钟后再试，或联系行政部重置密码。',
+  details: { lockedUntil: toBeijingIso(until) },
+});
+
 export default async function authRoutes(app: FastifyInstance): Promise<void> {
   const pool = app.ctx.pool;
 
   app.post('/api/auth/login', async (req, reply) => {
+    parseQuery(req.url, {});
     const b = bodyObject(req.body);
     const loginId = requiredRawString(b, 'loginId').trim();
     const password = requiredRawString(b, 'password');
@@ -44,42 +52,60 @@ export default async function authRoutes(app: FastifyInstance): Promise<void> {
       throw INVALID();
     }
     if (a.locked_until && a.locked_until.getTime() > now.getTime()) {
-      throw new ApiError(423, {
-        code: 'ACCOUNT_LOCKED',
-        message: '连续输错 5 次，账号已锁定，请 15 分钟后再试，或联系行政部重置密码。',
-        details: { lockedUntil: toBeijingIso(a.locked_until) },
-      });
+      throw LOCKED(a.locked_until);
     }
     const ok = await verifyPassword(password, a.password_hash);
     if (!ok) {
-      // 锁定已到期的，从 0 重新计数
-      const base = a.locked_until ? 0 : a.failed_attempts;
-      const attempts = base + 1;
-      const lockedUntil = attempts >= LOCK_THRESHOLD ? new Date(now.getTime() + LOCK_MINUTES * 60000) : null;
-      await pool.query('update accounts set failed_attempts = $2, locked_until = $3 where id = $1', [
-        a.id, lockedUntil ? 0 : attempts, lockedUntil,
-      ]);
+      // 原子累加（ai-review）：并发输错时以行锁串行，按最新的行计算，不会把次数写回成旧值。
+      // 仍在锁定中的不变；锁定已到期的从 0 重新计数；到 5 次时锁定 15 分钟、次数清零。
+      await pool.query(
+        `with cur as (
+           select id, locked_until, case when locked_until is not null then 0 else failed_attempts end + 1 as attempts
+             from accounts where id = $1 for update
+         )
+         update accounts a set
+           failed_attempts = case when cur.locked_until > $2 then a.failed_attempts
+                                  when cur.attempts >= $3 then 0 else cur.attempts end,
+           locked_until = case when cur.locked_until > $2 then a.locked_until
+                               when cur.attempts >= $3 then $4::timestamptz else null end
+           from cur where a.id = cur.id`,
+        [a.id, now, LOCK_THRESHOLD, new Date(now.getTime() + LOCK_MINUTES * 60000)],
+      );
       throw INVALID();
     }
     if (a.status === 'disabled') {
       throw new ApiError(403, { code: 'ACCOUNT_DISABLED', message: '该账号已停用，不能登录。如有疑问请联系行政部。' });
     }
-    await pool.query('update accounts set failed_attempts = 0, locked_until = null where id = $1', [a.id]);
+    // 读出账号之后、校验密码期间被并发的输错请求锁定的，按锁定处理
+    const cleared = await pool.query<{ locked_until: Date | null }>(
+      `update accounts set failed_attempts = 0, locked_until = null
+        where id = $1 and (locked_until is null or locked_until <= $2)`,
+      [a.id, now],
+    );
+    if (cleared.rowCount === 0) {
+      const l = await pool.query<{ locked_until: Date }>('select locked_until from accounts where id = $1', [a.id]);
+      throw LOCKED(l.rows[0].locked_until);
+    }
     const token = await createSession(pool, a.id, now);
     setSessionCookie(reply, token);
     return { account: meOf({ ...a, failed_attempts: 0, locked_until: null }, now) };
   });
 
   app.post('/api/auth/logout', async (req: FastifyRequest, reply) => {
+    parseQuery(req.url, {});
     await guard('any', { allowMustChange: true })(req).catch(() => undefined);
     if (req.sessionHash) await pool.query('delete from sessions where token_hash = $1', [req.sessionHash]);
     clearSessionCookie(reply);
     return reply.status(204).send();
   });
 
-  app.get('/api/me', { preHandler: guard('any', { allowMustChange: true }) }, async (req) => meOf(currentAccount(req), req.now));
+  app.get('/api/me', { preHandler: guard('any', { allowMustChange: true }) }, async (req) => {
+    parseQuery(req.url, {});
+    return meOf(currentAccount(req), req.now);
+  });
 
   app.put('/api/me/password', { preHandler: guard('any', { allowMustChange: true }) }, async (req) => {
+    parseQuery(req.url, {});
     const a = currentAccount(req);
     const b = bodyObject(req.body);
     const currentPassword = optionalString(b, 'currentPassword');

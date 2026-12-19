@@ -24,6 +24,7 @@ export default async function orderRoutes(app: FastifyInstance): Promise<void> {
   });
 
   app.put('/api/orders/week', eater, async (req) => {
+    parseQuery(req.url, {});
     const b = bodyObject(req.body);
     const weekStart = requiredDate(b, 'weekStart');
     if (weekdayOf(weekStart) !== 1) throw invalidBody('weekStart', 'OUT_OF_RANGE', 'weekStart 必须是周一');

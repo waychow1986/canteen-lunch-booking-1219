@@ -26,6 +26,7 @@ export default async function importRoutes(app: FastifyInstance): Promise<void> 
   });
 
   app.post('/api/imports', admin, async (req) => {
+    parseQuery(req.url, {});
     if (!req.isMultipart()) {
       throw new ApiError(415, { code: 'UNSUPPORTED_MEDIA_TYPE', message: '请用 multipart/form-data 上传文件' });
     }

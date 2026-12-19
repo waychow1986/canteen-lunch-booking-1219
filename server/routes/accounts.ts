@@ -57,6 +57,7 @@ export default async function accountRoutes(app: FastifyInstance): Promise<void>
   });
 
   app.post('/api/accounts', admin, async (req, reply) => {
+    parseQuery(req.url, {});
     const b = bodyObject(req.body);
     const role = enumValue(b, 'role', ROLES);
     const loginId = requiredTrimmed(b, 'loginId', 'loginId', '请填写工号 / 登录名');
@@ -68,6 +69,7 @@ export default async function accountRoutes(app: FastifyInstance): Promise<void>
   });
 
   app.patch<{ Params: { id: string } }>('/api/accounts/:id', admin, async (req) => {
+    parseQuery(req.url, {});
     const id = idParam(req.params.id);
     const b = bodyObject(req.body);
     if (b.loginId !== undefined) throw invalidBody('loginId', 'NOT_ALLOWED_VALUE', '工号不能改');
@@ -91,17 +93,20 @@ export default async function accountRoutes(app: FastifyInstance): Promise<void>
   });
 
   app.post<{ Params: { id: string } }>('/api/accounts/:id/disable', admin, async (req) => {
+    parseQuery(req.url, {});
     const self = currentAccount(req);
     const r = await disableAccount(pool, self, idParam(req.params.id), req.now);
     return { account: accountDto(r.account, self.id), cancelledOrderDates: r.cancelledOrderDates };
   });
 
   app.post<{ Params: { id: string } }>('/api/accounts/:id/enable', admin, async (req) => {
+    parseQuery(req.url, {});
     const a = await enableAccount(pool, idParam(req.params.id));
     return { account: accountDto(a, currentAccount(req).id) };
   });
 
   app.post<{ Params: { id: string } }>('/api/accounts/:id/reset-password', admin, async (req) => {
+    parseQuery(req.url, {});
     const r = await resetPassword(pool, idParam(req.params.id));
     return { temporaryPassword: r.temporaryPassword, account: accountDto(r.account, currentAccount(req).id) };
   });

@@ -55,6 +55,18 @@ describe('登录（AC9、FR-010～FR-013、AC-101）', () => {
     expect(ok.statusCode).toBe(200);
   });
 
+  it('同时发出多个输错的登录请求，次数照样累加，之后账号处于锁定状态（FR-013、SEC-006）', async () => {
+    const u = await makeUser(env);
+    const t0 = '2026-12-24T10:00:00+08:00';
+    const rs = await Promise.all(
+      Array.from({ length: 20 }, (_, i) =>
+        call(env, 'POST', '/api/auth/login', { body: { loginId: u.loginId, password: `Bad1234${i}x` }, now: t0 })),
+    );
+    for (const r of rs) expect([401, 423]).toContain(r.statusCode);
+    const after = await call(env, 'POST', '/api/auth/login', { body: { loginId: u.loginId, password: STRONG }, now: '2026-12-24T10:01:00+08:00' });
+    expect(after.statusCode).toBe(423);
+  });
+
   it('锁定期间行政重置密码后，用临时密码能立即登录（AC-101）', async () => {
     const u = await makeUser(env);
     for (let i = 0; i < 5; i++) await call(env, 'POST', '/api/auth/login', { body: { loginId: u.loginId, password: 'Bad12345' } });

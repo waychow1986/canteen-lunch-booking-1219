@@ -50,16 +50,19 @@ export default async function menuRoutes(app: FastifyInstance): Promise<void> {
   });
 
   app.post('/api/menus/week/preview', canteen, async (req) => {
+    parseQuery(req.url, {});
     const { days } = parseMenuBody(req.body);
     return previewChanges(pool, days, req.now);
   });
 
   app.put('/api/menus/week', canteen, async (req) => {
+    parseQuery(req.url, {});
     const { weekStart, days } = parseMenuBody(req.body);
     return saveWeek(pool, weekStart, days, req.now);
   });
 
   app.post<{ Params: { date: string } }>('/api/menus/:date/withdraw', canteen, async (req) => {
+    parseQuery(req.url, {});
     const date = req.params.date;
     if (!isValidDate(date)) throw invalidParam('date', 'INVALID_FORMAT');
     if (weekdayOf(date) > 5) throw invalidParam('date', 'OUT_OF_RANGE');
