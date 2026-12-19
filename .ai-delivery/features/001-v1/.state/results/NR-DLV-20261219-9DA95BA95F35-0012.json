@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "stepId": "spec",
+  "result": "done",
+  "summary": "按产品负责人的退回意见修订规格：纳入“行政管理员不能改自己的角色”（FR-079、AC-117，来源 R13），其余建议改为确定的范围外，其他内容未动。",
+  "asks": [],
+  "outputs": [
+    ".ai-delivery/features/001-v1/spec.md"
+  ],
+  "qualityTargets": [
+    "375 像素宽的手机浏览器中，员工不需要左右滚动就能完成登录、看菜单、订一周、改订和取消（AC11）。"
+  ]
+}
