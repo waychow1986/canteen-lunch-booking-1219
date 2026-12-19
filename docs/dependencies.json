@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 3,
+  "dependencies": [
+    {
+      "name": "db",
+      "kind": "postgresql",
+      "purpose": "午餐预订系统的业务数据库：账号、登录会话、菜单、订餐记录与系统设置（编码计划第 3 节的数据模型）。应用启动时自动执行建表迁移，所以使用的数据库用户需要在目标数据库的 public 模式中有建表权限（CREATE）。PostgreSQL 14 及以上。",
+      "recommendation": {
+        "form": "container",
+        "reason": "项目没有系统现状与客户偏好记录；PostgreSQL 是开源组件，由平台以容器运行最简单，dev 与 test 各一份真实实例，集成测试与端到端测试都对着真实数据库执行（项目宪章“测试与质量”）。客户以后想用自己的数据库时，可改选客户提供，接入字段相同。"
+      },
+      "realInstance": {
+        "dev": true,
+        "test": true
+      },
+      "access": {
+        "fields": [
+          {
+            "name": "ADDRESS",
+            "purpose": "数据库地址，“主机名:端口”",
+            "secret": false,
+            "target": true,
+            "example": "<主机名>:<端口>"
+          },
+          {
+            "name": "DATABASE",
+            "purpose": "数据库名",
+            "secret": false,
+            "example": "<数据库名>"
+          },
+          {
+            "name": "USER",
+            "purpose": "数据库用户名",
+            "secret": false,
+            "example": "<用户名>"
+          },
+          {
+            "name": "PASSWORD",
+            "purpose": "数据库用户的口令",
+            "secret": true
+          },
+          {
+            "name": "SSL_MODE",
+            "purpose": "连接是否走 TLS：disable（不加密，平台容器用）、require（加密、不校验证书）或 verify-full（加密并校验证书与主机名）",
+            "secret": false,
+            "example": "disable | require | verify-full"
+          }
+        ]
+      },
+      "probe": {
+        "path": "deploy/probes/db-probe.sh"
+      },
+      "container": {
+        "image": "docker.io/library/postgres:16-bookworm",
+        "ports": [
+          {
+            "name": "pg",
+            "port": 5432
+          }
+        ],
+        "health": {
+          "port": "pg"
+        },
+        "env": {
+          "POSTGRES_USER": "lunch",
+          "POSTGRES_DB": "lunch",
+          "POSTGRES_PASSWORD": "{{secret.DB_PASSWORD}}",
+          "PGDATA": "/var/lib/postgresql/data/pgdata"
+        },
+        "generatedSecrets": [
+          "DB_PASSWORD"
+        ],
+        "storage": {
+          "path": "/var/lib/postgresql/data",
+          "sizeGi": 5
+        },
+        "runAs": {
+          "user": 999,
+          "group": 999
+        },
+        "connection": {
+          "ADDRESS": "{{host}}:{{port.pg}}",
+          "DATABASE": "lunch",
+          "USER": "lunch",
+          "PASSWORD": "{{secret.DB_PASSWORD}}",
+          "SSL_MODE": "disable"
+        }
+      },
+      "sharing": {
+        "description": "复用同一个 PostgreSQL 实例时，每个使用方用自己的数据库与数据库用户（本项目只使用分给它的那一个数据库的 public 模式），互不读写对方的数据库。"
+      }
+    }
+  ],
+  "secrets": [
+    {
+      "name": "INITIAL_ADMIN_PASSWORD",
+      "purpose": "预置行政管理员账号（登录名 A001）的初始密码：应用第一次启动、库中还没有任何账号时用它建出 A001，首次登录后必须先设置新密码（规格 FR-078、A-11）。之后再改这个值不影响已建的账号。",
+      "environments": [
+        "dev",
+        "test"
+      ],
+      "required": true,
+      "requiredInProduction": true,
+      "secret": true
+    },
+    {
+      "name": "TEST_HOOKS_TOKEN",
+      "purpose": "只在测试环境开放的时钟造数入口的令牌：请求同时带 X-Test-Token（等于本值）与 X-Test-Now 时，这次请求按 X-Test-Now 的时刻判断 9:30 截止、锁定 15 分钟等（编码计划“可测性约定”）。没有这个值时应用忽略这两个请求头。",
+      "environments": [
+        "test"
+      ],
+      "required": false,
+      "testOnly": true,
+      "secret": true
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "stepId": "coding-plan",
+  "result": "done",
+  "summary": "写出编码计划：单服务（Node.js + Fastify + React）加 PostgreSQL 依赖，列出文件与 9 步实施顺序、字段级数据模型与接口契约、无障碍名称、测试时钟造数入口与端到端用例、依赖声明与探测脚本、部署声明与开发者命令，并提出两处规格问题（SP-1、SP-2）交技术负责人决定。",
+  "asks": [],
+  "outputs": [
+    ".ai-delivery/features/001-v1/plan.md",
+    ".ai-delivery/features/001-v1/runtime/deployment.json",
+    "docs/dependencies.json",
+    "docs/deployment.json",
+    "deploy/probes/db-probe.sh"
+  ],
+  "narrowings": []
+}
