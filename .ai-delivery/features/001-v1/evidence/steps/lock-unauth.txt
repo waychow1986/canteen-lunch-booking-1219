@@ -1,0 +1,29 @@
+# 运行号 qa9-0j1q7
+第 1 次错密码 alert: 账号或密码不正确，请重新输入。
+第 2 次错密码 alert: 账号或密码不正确，请重新输入。
+第 3 次错密码 alert: 账号或密码不正确，请重新输入。
+第 4 次错密码 alert: 账号或密码不正确，请重新输入。
+第 5 次错密码 alert: 账号或密码不正确，请重新输入。
+第 6 次（正确密码，T0）URL https://cand-9da95ba95f35.eastus2.cloudapp.azure.com/login alert: 连续输错 5 次，账号已锁定，请 15 分钟后再试，或联系行政部重置密码。
+T0+14:59 正确密码 -> 423 {"error":{"code":"ACCOUNT_LOCKED","message":"连续输错 5 次，账号已锁定，请 15 分钟后再试，或联系行政部重置密码。","details":{"lockedUntil":"2051-06-06T10:15:00+08:00"}}}
+T0+15:01 正确密码 -> 200 qa9-0j1q7-lk
+UI T0+15:05 正确密码 URL https://cand-9da95ba95f35.eastus2.cloudapp.azure.com/order
+再次锁定 T1 正确密码 -> 423 ACCOUNT_LOCKED
+锁定期间 A001 重置密码 -> 200
+T1 用临时密码登录 -> 200 mustChangePassword true
+未登录打开 / -> URL /
+未登录打开 /order -> URL /login?next=%2Forder
+未登录打开 /order?week=2026-12-21 -> URL /login?next=%2Forder%3Fweek%3D2026-12-21
+未登录打开 /my-orders -> URL /login?next=%2Fmy-orders
+未登录打开 /password -> URL /login?next=%2Fpassword
+未登录打开 /canteen/menu -> URL /login?next=%2Fcanteen%2Fmenu
+未登录打开 /canteen/counts -> URL /login?next=%2Fcanteen%2Fcounts
+未登录打开 /export -> URL /login?next=%2Fexport
+未登录打开 /admin/accounts -> URL /login?next=%2Fadmin%2Faccounts
+未登录打开 /admin/import -> URL /login?next=%2Fadmin%2Fimport
+未登录 GET /api/me -> 401 {"error":{"code":"UNAUTHENTICATED","message":"请先登录"}}
+未登录 GET /api/orders/weeks -> 401 {"error":{"code":"UNAUTHENTICATED","message":"请先登录"}}
+未登录 GET /api/menus/week?start=2051-06-05 -> 401 {"error":{"code":"UNAUTHENTICATED","message":"请先登录"}}
+未登录 GET /api/counts?date=2026-12-21 -> 401 {"error":{"code":"UNAUTHENTICATED","message":"请先登录"}}
+未登录 GET /api/exports/months -> 401 {"error":{"code":"UNAUTHENTICATED","message":"请先登录"}}
+未登录 GET /api/accounts -> 401 {"error":{"code":"UNAUTHENTICATED","message":"请先登录"}}

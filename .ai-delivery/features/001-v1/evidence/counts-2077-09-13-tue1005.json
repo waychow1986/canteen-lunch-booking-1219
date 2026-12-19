@@ -1,0 +1,75 @@
+{
+  "date": "2077-09-13",
+  "now": "2077-09-14T10:05:00+08:00",
+  "deadline": "2077-09-13T09:30:00+08:00",
+  "deadlinePassed": true,
+  "selectableDates": [
+    "2077-09-13",
+    "2077-09-14",
+    "2077-09-15",
+    "2077-09-16",
+    "2077-09-17",
+    "2077-09-20",
+    "2077-09-21",
+    "2077-09-22",
+    "2077-09-23",
+    "2077-09-24"
+  ],
+  "menu": "open",
+  "withdrawnAt": null,
+  "a": {
+    "name": "A菜1号",
+    "spicy": false,
+    "count": 2
+  },
+  "b": {
+    "name": "B菜1号",
+    "spicy": true,
+    "count": 1
+  },
+  "total": 3,
+  "departments": [
+    {
+      "department": "核验部",
+      "A": 0,
+      "B": 0,
+      "total": 0
+    },
+    {
+      "department": "行政部",
+      "A": 0,
+      "B": 0,
+      "total": 0
+    },
+    {
+      "department": "QA9部",
+      "A": 0,
+      "B": 0,
+      "total": 0
+    },
+    {
+      "department": "QA9订餐部",
+      "A": 0,
+      "B": 0,
+      "total": 0
+    },
+    {
+      "department": "QA9统计X-0rv5z",
+      "A": 1,
+      "B": 0,
+      "total": 1
+    },
+    {
+      "department": "QA9统计Y-0rv5z",
+      "A": 0,
+      "B": 1,
+      "total": 1
+    },
+    {
+      "department": "（无部门）",
+      "A": 1,
+      "B": 0,
+      "total": 1
+    }
+  ]
+}

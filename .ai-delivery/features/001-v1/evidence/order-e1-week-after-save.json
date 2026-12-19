@@ -1,0 +1,97 @@
+{
+  "weekStart": "2046-12-10",
+  "weekEnd": "2046-12-14",
+  "now": "2046-12-07T15:00:00+08:00",
+  "menuReleased": true,
+  "days": [
+    {
+      "date": "2046-12-10",
+      "weekday": 1,
+      "isToday": false,
+      "deadline": "2046-12-10T09:30:00+08:00",
+      "deadlinePassed": false,
+      "menu": "open",
+      "a": {
+        "name": "黄焖鸡米饭",
+        "spicy": false
+      },
+      "b": {
+        "name": "剁椒鱼块饭",
+        "spicy": true
+      },
+      "myChoice": "A",
+      "adjusted": null,
+      "voidedChoice": null
+    },
+    {
+      "date": "2046-12-11",
+      "weekday": 2,
+      "isToday": false,
+      "deadline": "2046-12-11T09:30:00+08:00",
+      "deadlinePassed": false,
+      "menu": "open",
+      "a": {
+        "name": "咖喱鸡排饭",
+        "spicy": false
+      },
+      "b": {
+        "name": "回锅肉饭",
+        "spicy": false
+      },
+      "myChoice": "B",
+      "adjusted": null,
+      "voidedChoice": null
+    },
+    {
+      "date": "2046-12-12",
+      "weekday": 3,
+      "isToday": false,
+      "deadline": "2046-12-12T09:30:00+08:00",
+      "deadlinePassed": false,
+      "menu": "open",
+      "a": {
+        "name": "番茄牛腩饭",
+        "spicy": false
+      },
+      "b": {
+        "name": "麻婆豆腐饭",
+        "spicy": true
+      },
+      "myChoice": "NONE",
+      "adjusted": null,
+      "voidedChoice": null
+    },
+    {
+      "date": "2046-12-13",
+      "weekday": 4,
+      "isToday": false,
+      "deadline": "2046-12-13T09:30:00+08:00",
+      "deadlinePassed": false,
+      "menu": "open",
+      "a": {
+        "name": "卤肉饭",
+        "spicy": false
+      },
+      "b": {
+        "name": "小炒黄牛肉饭",
+        "spicy": true
+      },
+      "myChoice": null,
+      "adjusted": null,
+      "voidedChoice": null
+    },
+    {
+      "date": "2046-12-14",
+      "weekday": 5,
+      "isToday": false,
+      "deadline": "2046-12-14T09:30:00+08:00",
+      "deadlinePassed": false,
+      "menu": "none",
+      "a": null,
+      "b": null,
+      "myChoice": null,
+      "adjusted": null,
+      "voidedChoice": null
+    }
+  ]
+}

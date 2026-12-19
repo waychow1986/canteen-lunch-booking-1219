@@ -1,0 +1,16 @@
+# 375×812 流程；测试周 2095-10-10 ；账号 qa9-12upm-mob
+1 登录页 scrollWidth 375 clientWidth 375 无横向滚动
+2 登录后订餐页（本周） scrollWidth 375 clientWidth 375 无横向滚动
+3 看下周菜单 scrollWidth 375 clientWidth 375 无横向滚动
+保存按钮位置 {"x":12,"y":677.390625,"width":351,"height":48.796875} 在视口内 true
+4 订一周后提示: 已保存下周的选择：A 2 天、B 1 天、不吃 1 天。每天 9:30 前都可以再改。
+4 订一周后 scrollWidth 375 clientWidth 375 无横向滚动
+5 改订周一为 B: 已保存下周的选择：A 1 天、B 2 天、不吃 1 天。每天 9:30 前都可以再改。
+5 改订 scrollWidth 375 clientWidth 375 无横向滚动
+6 取消周二: 已保存下周的选择：A 1 天、B 1 天、不吃 2 天。每天 9:30 前都可以再改。
+6 取消 scrollWidth 375 clientWidth 375 无横向滚动
+接口结果: 10-10:B 10-11:NONE 10-12:A 10-13:NONE 10-14:null
+7 我的订餐 scrollWidth 375 clientWidth 375 无横向滚动
+底部导航当前项: ["📋\n我的订餐"]
+8 修改密码页 scrollWidth 375 clientWidth 375 无横向滚动
+9 本周（今天 9:12） scrollWidth 375 clientWidth 375 无横向滚动
