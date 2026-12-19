@@ -66,7 +66,7 @@
     <table>
       <tr><th>工号 / 登录名</th><th>姓名</th><th>部门</th><th>角色</th><th>状态</th><th class="hide-m">创建时间</th><th>操作</th></tr>
       <tr><td>A001</td><td>何晓兰 <span class="small muted">（我）</span></td><td>行政部</td><td><span class="tag role">行政管理员</span></td><td><span class="tag ok">在用</span></td><td class="hide-m">2026-11-01</td>
-        <td class="acts"><button class="btn link" data-open="dlg-edit">编辑</button><button class="btn link" data-open="dlg-reset">重置密码</button><button class="btn link disabled" title="不能停用自己的账号">停用</button> <span class="tbd">待定 R13</span></td></tr>
+        <td class="acts"><button class="btn link" data-open="dlg-edit">编辑</button><button class="btn link" data-open="dlg-reset">重置密码</button><button class="btn link disabled" title="不能停用自己的账号">停用</button></td></tr>
       <tr><td>A002</td><td>李敏</td><td>行政部</td><td><span class="tag role">行政管理员</span></td><td><span class="tag ok">在用</span></td><td class="hide-m">2026-11-01</td>
         <td class="acts"><button class="btn link" data-open="dlg-edit">编辑</button><button class="btn link" data-open="dlg-reset">重置密码</button><button class="btn link" style="color:var(--danger)" data-open="dlg-disable">停用</button></td></tr>
       <tr><td>C001</td><td>王建国</td><td class="muted">—</td><td><span class="tag role">食堂管理员</span></td><td><span class="tag ok">在用</span></td><td class="hide-m">2026-11-01</td>
@@ -95,13 +95,13 @@
     <label class="field"><span>角色</span>
       <select><option>员工</option><option>食堂管理员</option><option>行政管理员</option></select></label>
     <label class="field"><span>工号 / 登录名</span><input type="text" placeholder="员工填工号，如 10301"></label>
-    <div class="tbd-note">食堂管理员也用一个由行政分配的登录名（如 C003），不另设用户名规则。<b>待定 R4</b></div>
+    <p class="small muted" style="margin:-6px 0 12px">食堂管理员、行政管理员也填一个由行政分配的登录名，如 C003、A003。</p>
     <label class="field"><span>姓名</span><input type="text"></label>
     <label class="field"><span>部门（员工、行政管理员必填）</span>
       <input type="text" list="depts" placeholder="从已有部门选，或输入新部门">
       <datalist id="depts"><option value="研发一部"><option value="研发二部"><option value="产品部"><option value="市场部"><option value="销售部"><option value="财务部"><option value="人事部"><option value="行政部"></datalist></label>
-    <div class="tbd-note">部门不单独维护：从已有部门里选，或直接输入新部门名称。<b>待定 R5</b></div>
-    <p class="small muted">初始密码由系统生成，保存后显示一次。 <span class="tbd">待定 R1</span></p>
+    
+    <p class="small muted">初始密码由系统生成，保存后显示一次。</p>
     <div class="row end"><button class="btn" data-close>取消</button><button class="btn primary" data-close data-open="dlg-created">保存</button></div>
   </div>
 </div>
@@ -122,7 +122,7 @@
     <h2>✅ 已建好账号 10301 林佳</h2>
     <p>登录名：<b>10301</b>　初始密码：</p>
     <div class="pwd">k7Rm4pQx</div>
-    <p class="small muted">密码只显示这一次，请转告本人。对方首次登录后须自己设置新密码。 <span class="tbd">待定 R1</span></p>
+    <p class="small muted">密码只显示这一次，请转告本人。对方首次登录后须自己设置新密码。</p>
     <div class="row end"><button class="btn" data-toast="已复制">复制</button><button class="btn primary" data-close>完成</button></div>
   </div>
 </div>
@@ -145,7 +145,7 @@
     <h2>为 10235 张晓雨重置密码</h2>
     <p>重置后旧密码立即失效。新的临时密码：</p>
     <div class="pwd">Wd83nHt2</div>
-    <p class="small muted">只显示这一次，请转告本人。对方用它登录后须先设置新密码。 <span class="tbd">待定 R1</span></p>
+    <p class="small muted">只显示这一次，请转告本人。对方用它登录后须先设置新密码。</p>
     <div class="row end"><button class="btn" data-toast="已复制">复制</button><button class="btn primary" data-close>完成</button></div>
   </div>
 </div>
@@ -157,7 +157,7 @@
     <label class="field"><span>姓名</span><input type="text" value="张晓雨"></label>
     <label class="field"><span>部门</span><input type="text" value="研发一部" list="depts"></label>
     <label class="field"><span>角色</span><select><option selected>员工</option><option>食堂管理员</option><option>行政管理员</option></select></label>
-    <div class="tbd-note">可以改姓名、部门、角色，工号不能改。改部门后，份数统计按新部门算（已截止的日子也按当前部门显示）。<b>待定 R14</b></div>
+    <p class="small muted">改部门后，份数统计按新部门算。</p>
     <div class="row end"><button class="btn" data-close>取消</button><button class="btn primary" data-close data-toast="已保存">保存</button></div>
   </div>
 </div>

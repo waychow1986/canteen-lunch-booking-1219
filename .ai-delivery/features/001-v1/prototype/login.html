@@ -22,13 +22,12 @@
   </div>
   <form class="card" style="padding:20px">
     <div class="alert error hidden" data-show="wrong">账号或密码不正确，请重新输入。</div>
-    <div class="alert error hidden" data-show="disabled">该账号已停用，不能登录。如有疑问请联系行政部。 <span class="tbd">待定 R15</span><br><span class="small">（只在密码正确时才这样提示；密码不对仍提示“账号或密码不正确”。）</span></div>
-    <div class="alert error hidden" data-show="locked">连续输错 5 次，账号已锁定，请 15 分钟后再试，或联系行政部重置密码。 <span class="tbd">待定 R3</span></div>
-    <label class="field"><span>账号（员工填工号）</span>
+    <div class="alert error hidden" data-show="disabled">该账号已停用，不能登录。如有疑问请联系行政部。</div>
+    <div class="alert error hidden" data-show="locked">连续输错 5 次，账号已锁定，请 15 分钟后再试，或联系行政部重置密码。</div>
+    <label class="field"><span>工号 / 登录名</span>
       <input type="text" value="" placeholder="例如 10235" autocomplete="username"></label>
     <label class="field"><span>密码</span>
       <input type="password" placeholder="请输入密码" autocomplete="current-password"></label>
-    <div class="tbd-note">食堂管理员、行政管理员的账号也是一个由行政分配的工号式登录名（如 C001）。<b>待定 R4</b></div>
     <a class="btn primary block" href="order.html">登录</a>
     <p class="small muted" style="margin:12px 0 0;text-align:center">忘记密码？请联系行政部重置。</p>
   </form>
