@@ -16,6 +16,8 @@ const NAV: NavItem[] = [
   { to: '/password', label: '修改密码', roles: ['employee', 'canteen', 'admin'] },
 ];
 
+const TABBAR = ['/order', '/my-orders', '/password'];
+
 export function Layout({ children, wide = false }: { children: ReactNode; wide?: boolean }) {
   const { me, setMe } = useSession();
   const navigate = useNavigate();
@@ -44,7 +46,14 @@ export function Layout({ children, wide = false }: { children: ReactNode; wide?:
         {items.length > 0 ? (
           <nav className={navClass} aria-label="主导航">
             {items.map((n) => (
-              <NavLink key={n.to} to={n.to} className={({ isActive }) => (isActive ? 'active' : '')}>{n.label}</NavLink>
+              <NavLink
+                key={n.to}
+                to={n.to}
+                // 手机宽度下底部导航已有的几项不在顶部重复
+                className={({ isActive }) => [isActive ? 'active' : '', eater && TABBAR.includes(n.to) ? 'dup-m' : ''].join(' ').trim()}
+              >
+                {n.label}
+              </NavLink>
             ))}
           </nav>
         ) : <div className="grow" />}

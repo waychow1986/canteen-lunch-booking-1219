@@ -1,7 +1,8 @@
 // AC11：375 像素宽度下不需要左右滚动就能完成登录、看菜单、订一周、改订和取消
 import { test, expect, type Page } from '@playwright/test';
-import { adminClient, addDays, at, browserAt, createUser, dayMenu, disableCreated, freeWeek, publish, withdrawWeek, type Client, type TestUser } from '../support/api';
-import { PASSWORD } from '../support/env';
+import { adminClient, addDays, at, browserAt, createUser, dayMenu, disableCreated, freeWeek, publish, uiLogin, withdrawWeek, type Client, type TestUser } from '../support/api';
+import { randomBytes } from 'node:crypto';
+import { BASE_URL, PASSWORD } from '../support/env';
 
 let admin: Client;
 let cook: TestUser;
@@ -59,5 +60,34 @@ test('手机 375×812：登录、看菜单、订一周、改订、取消', async
   await tabs.getByRole('link', { name: '密码' }).click();
   await expect(page.getByRole('heading', { name: '修改密码' })).toBeVisible();
   await noHScroll(page);
+  await ctx.close();
+});
+
+// LF-002：行政管理员在手机宽度下，顶部完整显示“工号 姓名 · 部门”，底部导航有订餐、我的订餐、密码
+test('手机 390×844：行政管理员顶部完整显示当前用户（LF-002）', async ({ browser }) => {
+  // 与预置的 A001“预置行政管理员 · 行政部”同样长度的工号、姓名与部门
+  const loginId = 'A' + randomBytes(2).toString('hex').toUpperCase();
+  const u = await createUser(admin, { role: 'admin', loginId, name: '测试行政管理员', department: '行政部' });
+  const ctx = await browser.newContext({ baseURL: BASE_URL, viewport: { width: 390, height: 844 }, locale: 'zh-CN' });
+  const page = await ctx.newPage();
+  await uiLogin(page, u.loginId);
+  for (const p of ['/order', '/my-orders']) {
+    await page.goto(p);
+    const uname = page.locator('header .uname');
+    await expect(uname).toHaveText(`${u.loginId} 测试行政管理员 · 行政部`);
+    // 没有被省略号截断
+    const clipped = await uname.evaluate((el) => el.scrollWidth > el.clientWidth);
+    expect(clipped).toBe(false);
+    await expect(page.getByRole('button', { name: '退出' })).toBeVisible();
+    await expect(page.getByText('午餐预订').first()).toBeVisible();
+    const tabs = page.getByRole('navigation', { name: '底部导航' });
+    await expect(tabs.getByRole('link', { name: '订餐', exact: true })).toBeVisible();
+    await expect(tabs.getByRole('link', { name: '我的订餐' })).toBeVisible();
+    await expect(tabs.getByRole('link', { name: '密码' })).toBeVisible();
+    // 行政功能仍能从顶部导航进入
+    const nav = page.getByRole('navigation', { name: '主导航' });
+    await expect(nav.getByRole('link', { name: '账号管理' })).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  }
   await ctx.close();
 });

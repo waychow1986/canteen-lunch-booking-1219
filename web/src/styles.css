@@ -237,8 +237,14 @@ td.acts { white-space: nowrap; }
 .drop input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
 
 @media (max-width: 760px) {
-  .topnav.wrap { flex-wrap: wrap; overflow: visible; }
-  .topbar.tall { height: auto; min-height: 52px; flex-wrap: wrap; padding-top: 6px; padding-bottom: 6px; }
+  /* 行政、食堂在手机上：第一行系统名 + 当前用户与退出，第二行功能导航（一行，放不下时横向滑动） */
+  .topbar.tall { height: auto; min-height: 52px; flex-wrap: wrap; row-gap: 4px; padding-top: 8px; padding-bottom: 4px; }
+  .topbar.tall .brand { order: 0; }
+  .topbar.tall .brand small { display: none; }
+  .topbar.tall .user { order: 1; }
+  .topbar.tall .topnav { order: 2; flex: 1 0 100%; flex-wrap: nowrap; overflow-x: auto; margin: 0 -4px; scrollbar-width: none; }
+  .topbar.tall .topnav a { padding: 5px 9px; font-size: 14px; }
+  .mobile-app .topnav a.dup-m { display: none; }
   .filters input[type=search] { min-width: 0; width: 100%; }
 }
 @media (max-width: 380px) {

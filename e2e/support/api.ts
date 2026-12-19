@@ -55,9 +55,9 @@ export interface TestUser { id: number; loginId: string; name: string; departmen
 const created: { admin: Client; id: number }[] = [];
 
 /** 由 A001 建账号，用临时密码登录后把密码设为测试口令。 */
-export async function createUser(admin: Client, o: { role?: Role; department?: string | null; name?: string; tag?: string } = {}): Promise<TestUser> {
+export async function createUser(admin: Client, o: { role?: Role; department?: string | null; name?: string; tag?: string; loginId?: string } = {}): Promise<TestUser> {
   const role = o.role ?? 'employee';
-  const loginId = uniq(o.tag ?? role[0]);
+  const loginId = o.loginId ?? uniq(o.tag ?? role[0]);
   const department = role === 'canteen' ? null : o.department ?? dept();
   const name = o.name ?? '测试' + randomBytes(2).toString('hex');
   const r = await admin.call('POST', '/api/accounts', { loginId, name, role, ...(department ? { department } : {}) });

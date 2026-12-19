@@ -1,4 +1,4 @@
-import { existsSync } from 'node:fs';
+import { existsSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import Fastify, { type FastifyInstance, type FastifyError } from 'fastify';
@@ -112,6 +112,9 @@ export async function buildApp(ctx: AppContext, opts: { logStream?: DestinationS
       root,
       wildcard: true,
       index: false,
+      // 目录路径（/、/assets/ 等）不交给静态文件处理（否则回 403，被统一错误处理当成 400），
+      // 转给下面的找不到处理：页面路径回 index.html，/assets/ 下回 404。
+      allowedPath: (pathName) => !pathName.endsWith('/') && !isDirectory(path.join(root, decodeURIComponentSafe(pathName))),
       setHeaders: (res, file) => {
         if (file.includes(`${path.sep}assets${path.sep}`)) res.header('cache-control', 'public, max-age=31536000, immutable');
         else res.header('cache-control', 'no-cache');
@@ -154,5 +157,17 @@ function safeHost(u: string): string | undefined {
     return new URL(u).host;
   } catch {
     return undefined;
+  }
+}
+
+function isDirectory(p: string): boolean {
+  return statSync(p, { throwIfNoEntry: false })?.isDirectory() ?? false;
+}
+
+function decodeURIComponentSafe(s: string): string {
+  try {
+    return decodeURIComponent(s);
+  } catch {
+    return s;
   }
 }

@@ -10,7 +10,7 @@ test.afterAll(async () => { await disableCreated(); });
 test('没有登录时打开任何页面都转到登录页（AC-114）', async ({ browser }) => {
   const ctx = await browser.newContext({ baseURL: BASE_URL });
   const page = await ctx.newPage();
-  for (const p of ['/order', '/canteen/menu', '/admin/accounts', '/export']) {
+  for (const p of ['/', '/order', '/canteen/menu', '/admin/accounts', '/export']) {
     await page.goto(p);
     await expect(page).toHaveURL(/\/login/);
     await expect(page.getByText('忘记密码？请联系行政部重置。')).toBeVisible();
