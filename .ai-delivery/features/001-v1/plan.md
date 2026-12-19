@@ -17,7 +17,7 @@
 | T-05 | 密码用 Node 自带 `crypto.scrypt`（N=16384, r=8, p=1, 16 字节盐，64 字节结果），存为 `scrypt$16384$8$1$<盐b64>$<结果b64>`；临时密码 10 位，从去掉易混字符（0 O 1 l I）的字母数字中用 `crypto.randomInt` 取，保证至少 1 个字母和 1 个数字；校验用 `crypto.timingSafeEqual`。进程启动时用随机口令生成一个假哈希 `DUMMY_HASH`（同样参数，只在内存），登录时账号不存在也对它校验一次，使“账号不存在”与“密码错误”耗时相同 | SEC-003；FR-011（不让人分辨账号不存在还是密码错误，含响应快慢，计划审查意见）；FR-014、FR-016；不引入原生模块。实测本 Pod 300 个并行 scrypt 约 2.8 秒（见第 11 节 H-03） |
 | T-06 | 登录会话：随机 32 字节令牌放在 Cookie `lunch_session`（HttpOnly、Secure、SameSite=Lax、Path=/，不设 Max-Age），库里只存令牌的 SHA-256；每个请求都按会话查账号，账号停用、角色变化当次生效。Secure 依据：测试环境与独立核验的地址由平台给出 HTTPS（`runtime/candidate.md`：TLS 在网关终止）；本地 `http://localhost` 在 Chromium 中算安全上下文，Secure Cookie 照常保存（第 11 节 H-06） | A-04“停用立即生效”；SEC-002、SEC-003。规格把“长时间不操作自动退出”列为范围外，所以会话不设过期，只在退出、改密码、重置密码、停用时失效 |
 | T-07 | 时间：服务器取当前时刻，按固定 UTC+8 换算北京时间（中国不实行夏令时），不引入日期库；某天截止时刻 = 该日 `09:30:00+08:00`，请求时刻 ≥ 截止时刻即已截止；前端显示一律用服务器给出的日期字符串与 `now`，显示格式用 `Intl.DateTimeFormat('zh-CN', {timeZone: 'Asia/Shanghai'})` | BR-001、A-01“以系统时间为准，不看员工手机上的时间”；组织决策“前端显示日期时间用 Intl.DateTimeFormat” |
-| T-08 | 接口入参用 `zod` 校验；查询参数一律白名单：未识别的参数名、重复出现的参数、取值不合要求都返回 400 并指明参数名，不回显原值 | 组织约定“查询参数不合要求时返回 400 并指明参数名”；SEC-001 |
+| T-08 | 接口入参用手写的校验函数（`server/lib/body.ts`、`server/lib/query.ts`，实现时由 `zod` 改为手写：错误体要逐字段给出本计划 4.1 的 `field`/`reason` 取值，手写更直接，少一个依赖）校验；查询参数一律白名单：未识别的参数名、重复出现的参数、取值不合要求都返回 400 并指明参数名，不回显原值 | 组织约定“查询参数不合要求时返回 400 并指明参数名”；SEC-001 |
 | T-09 | 日志用 Fastify 自带的 pino，输出 JSON 行，`level` 写成文字（info/warn/error/fatal）。自定义序列化器，只记白名单字段：请求只记 `method`、`path`（请求地址去掉 `?` 及之后的全部查询内容；路径参数只有账号编号与日期，不含客户内容）、`reqId`，不记请求头、查询内容、远端地址；响应只记 `statusCode` 与 `responseTime`；**错误只记 `type`（构造函数名）、`code`（如 PostgreSQL 的 `23505`、Node 的 `ECONNREFUSED`、本服务的错误码）和 `stack` 中的调用帧（只保留以 `    at ` 开头的行，去掉第一行“类型: 消息”），不记错误消息原文**，也不记 PostgreSQL 错误的 `detail`、`where`、`parameters`（唯一约束冲突的 `detail` 里含工号原值）与 `cause`。为此不用 Fastify 自带的错误处理（它把 `err.message` 当日志消息）：`setErrorHandler` 自己写日志，5xx 记 `error`、消息固定为 `unexpected error`；4xx 记 `info`、消息固定为 `request rejected`，只带本服务错误码；`main.ts` 的进程级未捕获异常记 `fatal`、消息固定为 `uncaught exception`，用同一个错误序列化器。**也不用 Fastify 自带的“找不到路径”处理**（它另写一条 info 日志 `Route GET:<完整地址> not found`，地址含查询内容，自定义序列化器管不到）：`setNotFoundHandler` 自己处理——`/api/*` 及非 GET/HEAD 请求返回 404 `NOT_FOUND`，其余 GET/HEAD 回 `index.html`（单页应用）；只记一条 info，消息固定为 `route not found`，字段只有 `method` 与去掉查询内容的 `path`。另保留 redact `req.headers.cookie`、`req.headers["x-test-token"]`、`res.headers["set-cookie"]` 兜底。不记录任何请求体与响应体，业务代码不得把工号、姓名、部门、菜名、口令写进日志消息，日志消息一律是固定的英文短语。排查未预期错误靠 `type`、`code`、调用帧与 `reqId`，不靠消息原文（错误消息可能夹带客户内容，例如第三方库把取值拼进消息） | SEC-004、AC-116、项目宪章“绝不记录 secret 或客户内容”（计划审查意见：账号搜索 `q`、`department` 会随请求地址进日志；错误消息与 404 日志会带客户内容）；平台边界“凭据不得出现在日志中”；部署声明 `errorLogRules` 按此写法识别 |
 | T-10 | 预置行政管理员登录名固定为 `A001`、姓名“预置行政管理员”、部门“行政部”：应用启动时如果 `accounts` 表为空，用机密 `INITIAL_ADMIN_PASSWORD` 建出它，`must_change_password = true`；表不为空时不再读这个机密 | FR-078、A-11；登录名沿用原型示例 A001；行政管理员之后可以改它的姓名与部门（FR-073） |
 | T-11 | 部门、工号排序用 `Intl.Collator('zh-CN', {numeric: true})`（部门按中文拼音序，工号按数字大小） | FR-062、R7“按部门、再按工号排序”；份数统计、账号列表的部门顺序同此 |
@@ -56,7 +56,7 @@
 | `server/routes/exports.ts` | 月度导出（4.6） |
 | `server/routes/accounts.ts` | 账号管理（4.7） |
 | `server/routes/imports.ts` | 名单导入（4.8） |
-| `server/services/*.ts` | 各路由的业务逻辑与 SQL（订单视图计算、计数口径、停用连带取消等，第 6 节） |
+| `server/services/*.ts` | 各路由的业务逻辑与 SQL（订单视图计算、计数口径、停用连带取消等，第 6 节）。实现时登录与密码、份数统计的逻辑较短，直接写在 `routes/auth.ts`、`routes/counts.ts` 里；请求体校验放在 `server/lib/body.ts` |
 | `server/**/*.test.ts` | 单元测试（纯函数：时间、密码规则、名单行校验、排序、订单视图计算） |
 | `test/integration/*.int.test.ts`、`test/integration/helpers.ts` | 集成测试：真实 `db` 的 dev 实例，每次运行建独立 schema（第 8 节） |
 | `web/index.html`、`web/src/main.tsx`、`web/src/App.tsx`、`web/src/api.ts`、`web/src/time.ts`、`web/src/styles.css` | 前端入口、路由与角色守卫、接口封装、日期显示、样式 |
@@ -563,7 +563,7 @@
 | 类别 | 命令 | 内容 | 全量运行一次的大致用时 |
 |---|---|---|---|
 | `developerSetupCommands` | `npm ci` | 安装依赖 | 约 1 分钟 |
-| `staticAnalysis` | `npm run lint`；`npm run typecheck` | ESLint（typescript-eslint、react-hooks）；`tsc --noEmit`（服务端与前端两个配置） | 约 40 秒 |
+| `staticAnalysis` | `npm run lint`；`npm run typecheck` | ESLint（typescript-eslint、react-hooks）；`tsc --noEmit`（`tsconfig.json`：服务端与测试代码；`tsconfig.web.json`：前端） | 约 40 秒 |
 | `build` | `npm run build` | `tsc -p tsconfig.server.json` 输出 `dist/server`；`vite build` 输出 `dist/web` | 约 30 秒 |
 | `developerTests` | `npm run test:unit` | vitest 单元测试（`server/**/*.test.ts`、`web/src/**/*.test.ts(x)`）：截止与周计算、密码规则与临时密码、名单行校验与文件内重复、排序、`DayView` 计算、计数口径、查询参数校验 | 约 15 秒 |
 | `integrationTests` | `npm run test:integration` | vitest + Fastify `inject`，对着 `db` 的 dev 实例（`AIDH_DEP_DB_*`）：每次运行建独立 schema `it_<随机>`、执行迁移、结束时删除；覆盖第 4 节每个接口的成功与错误码、权限矩阵（3 角色 × 全部接口）、测试时钟、AC-116 日志检查、登录时账号不存在与密码错误的耗时差（各 20 次取中位数，差值小于较大者的 50%）、停用与订单提交并发（两个连接交错执行，断言停用后份数里没有该账号）；dev 实例的数据库用户需要建 schema 的权限（9.1） | 约 2 分钟 |

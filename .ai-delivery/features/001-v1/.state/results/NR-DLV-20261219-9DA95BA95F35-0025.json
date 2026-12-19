@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "stepId": "implement",
+  "result": "done",
+  "summary": "按编码计划从零实现午餐预订系统（服务 web：Fastify 接口 + React 前端，PostgreSQL），覆盖 AC1～AC16 与 AC-101～AC-117，导出人员口径按决定 HT-0001。实际运行：npm run lint（约 2 秒）、npm run typecheck（约 4 秒）、npm run build（约 2 秒）均通过；npm run test:unit 32 条全部通过（约 1 秒）；npm run test:integration 对 db 的 dev 实例 135 条全部通过（约 30 秒，最后两次连续通过；其中一次失败是测试本身的隔离问题，已修正测试）；bash e2e/run.sh 对本机 localhost（隔离 schema、本地临时测试令牌）24 条全部通过（约 19 秒）。单元测试在实现前确认失败；服务端集成测试是实现后补写的，没有逐条确认先失败。没有运行的：测试环境中的准备命令与端到端用例（待平台部署后执行）；Docker 镜像构建（本 Pod 没有 Docker 守护进程，只验证了 npm run build）。上传名单 10 MB 上限按技术负责人决定作为技术保护保留，已写进实现报告“比规格做窄的地方”。",
+  "asks": [],
+  "outputs": [
+    "package.json",
+    "package-lock.json",
+    "tsconfig.json",
+    "tsconfig.server.json",
+    "tsconfig.web.json",
+    "eslint.config.js",
+    "vite.config.ts",
+    "vitest.config.ts",
+    "vitest.integration.config.ts",
+    "Dockerfile",
+    ".dockerignore",
+    ".gitignore",
+    "README.md",
+    "server",
+    "web",
+    "test/integration",
+    "e2e/package.json",
+    "e2e/package-lock.json",
+    "e2e/playwright.config.ts",
+    "e2e/run.sh",
+    "e2e/support",
+    "e2e/tests",
+    "e2e/scripts/setup-test-env.sh",
+    "e2e/scripts/setup-test-env.mjs",
+    ".ai-delivery/features/001-v1/plan.md",
+    ".ai-delivery/features/001-v1/reports/implementation.md",
+    ".ai-delivery/features/001-v1/reports/screenshots"
+  ],
+  "implementation": {
+    "selfDecided": [
+      {
+        "title": "月度导出列出当月次数大于 0 的食堂管理员（月中由员工改成食堂管理员的人），当月次数为 0 的食堂管理员不列出",
+        "note": "依据产品负责人决定 HT-0001（2026-12-19 04:09、04:40），与规格 A-08、FR-063 原文不同；验收与核验以 HT-0001 为准。部门单元格留空，排在有部门的行之后"
+      },
+      {
+        "title": "重置密码先弹确认框（“为 X 重置密码？重置后旧密码立即失效”），确认后才生成并显示临时密码",
+        "note": "偏离原型：原型点“重置密码”直接显示新密码。重置会让对方旧密码立即失效，误点代价大，按同类产品惯例先确认"
+      },
+      {
+        "title": "手机宽度下顶栏显示当前用户“工号 姓名 · 部门”（字号缩小，过长省略）",
+        "note": "偏离原型：原型样式在手机宽度隐藏用户名；观感检查点 LF-002 要求显示，按 LF-002 做"
+      },
+      {
+        "title": "月度导出页默认选中上个月；系统开始使用的当月没有上个月时选本月",
+        "note": "原型样例默认选上个月；导出用于月底扣餐补"
+      },
+      {
+        "title": "接口只增不改：GET /api/exports/monthly/summary 另返回 countedThrough（实际计入的最后一天）；POST /api/accounts/{id}/reset-password 另返回 account",
+        "note": "当月未结束提示里写准确的截至日期（今天 9:30 前为昨天）；重置对话框标题显示工号姓名"
+      },
+      {
+        "title": "份数统计的按部门表列出所有有在用员工或行政管理员的部门（没有份数记 0），另加有份数但已没有在用账号的部门；部门为空的记在“（无部门）”",
+        "note": "计划 4.5；便于按楼层送餐时看到每个部门"
+      },
+      {
+        "title": "订餐页：今天未截止时提示剩余时间，超过 60 分钟写“还剩 X 小时 Y 分钟”；已截止且没选的日子显示“没有选（按不吃处理）”；没选的可订日子在卡片下写“还没选（不选按不吃处理）”",
+        "note": "辅助显示，按这类产品的惯例"
+      },
+      {
+        "title": "账号管理：每页 20 条，按工号排序；搜索框输入停顿 300 毫秒后自动查询；搜不到时可“新建这个账号”并预填工号；编辑时把角色改成食堂管理员会提示未截止的订餐将自动取消",
+        "note": "辅助显示与操作"
+      },
+      {
+        "title": "名单导入结果页提示“初始密码清单只能在这一页下载，离开后不能再下载”；文件不对时提示里带上文件名",
+        "note": "规格 A-10；辅助提示"
+      },
+      {
+        "title": "登录失败后清空密码框；找不到的页面路径显示“找不到这个页面”并提供回到首页",
+        "note": "辅助操作"
+      },
+      {
+        "title": "菜单管理：改菜确认框与撤掉确认框的取消按钮写“取消”（原型改菜确认框写“返回”）",
+        "note": "按计划 5.2 的控件名称"
+      },
+      {
+        "title": "名单上传请求体上限 10 MB，超出时一行都不导入，提示“文件太大（超过 10 MB）”",
+        "note": "技术负责人 2026-12-19 04:09 决定保留的技术保护（计划 T-13、第 13 节“比规格做窄的地方”），不是产品规则"
+      }
+    ],
+    "smokeUpdates": []
+  }
+}
